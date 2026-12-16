@@ -221,7 +221,7 @@ About 90 tests, taking about 2 minutes (the data must be built first). They chec
 | Street photos | [Mapillary](https://www.mapillary.com) | CC BY-SA 4.0 |
 | Road-damage training images | RDD2022 (India), speed-breaker datasets, Bengaluru photos | See [docs/route3_image_datasets.md](docs/route3_image_datasets.md) |
 
-**Optional: collecting your own street photos.** You need a free Mapillary token; see [docs/mapillary_setup.md](docs/mapillary_setup.md). Keep it in `.secrets/mapillary_token.txt`, which is never committed.
+**Optional: collecting your own street photos.** You need a free Mapillary token; see [docs/mapillary_setup.md](docs/mapillary_setup.md). 
 
 ---
 
