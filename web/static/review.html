@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review road hazards – Bengaluru Route Planner</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 "Segoe UI", Roboto, Arial, sans-serif; color: #202124; background: #f1f3f4; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 16px; background: #fff;
+           box-shadow: 0 1px 4px rgba(0,0,0,.15); position: sticky; top: 0; z-index: 5; }
+  h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  a { color: #1a73e8; text-decoration: none; }
+  .pill { font-size: 12px; padding: 3px 9px; border-radius: 10px; background: #e8f0fe; color: #1a73e8; }
+  .pill.pot { background: #fce8e6; color: #c5221f; }
+  .grow { flex: 1; }
+  input#user { padding: 5px 8px; border: 1px solid #dadce0; border-radius: 6px; font: inherit; width: 140px; }
+  button { font: inherit; border-radius: 8px; border: 1px solid #dadce0; background: #fff; padding: 7px 12px; cursor: pointer; }
+  button:hover { background: #f1f3f4; }
+  button.primary { background: #1a73e8; border-color: #1a73e8; color: #fff; font-weight: 600; }
+  button.primary:hover { background: #1765cc; }
+  button:disabled { opacity: .5; cursor: default; }
+  main { max-width: 1100px; margin: 16px auto; padding: 0 12px; display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  .photo { position: relative; background: #000; border-radius: 10px; overflow: hidden; line-height: 0; }
+  .photo img { width: 100%; height: auto; display: block; }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .box { fill: transparent; stroke-width: 3; cursor: pointer; vector-effect: non-scaling-stroke; }
+  .box.real { fill: rgba(255,255,255,.18); stroke-width: 6; }
+  .tag { font: bold 15px sans-serif; fill: #fff; pointer-events: none; }
+  .side { background: #fff; border-radius: 10px; padding: 14px; align-self: start; }
+  .side h2 { font-size: 15px; margin: 0 0 8px; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 1px solid #dadce0; border-radius: 8px;
+         margin-bottom: 6px; cursor: pointer; user-select: none; }
+  .row.real { border-color: #188038; background: #e6f4ea; }
+  .row .n { font-weight: 700; width: 22px; }
+  .row .chk { margin-left: auto; font-size: 18px; color: #188038; }
+  .warn { font-size: 11px; color: #b06000; }
+  .actions { display: grid; gap: 8px; margin-top: 12px; }
+  .muted { color: #5f6368; font-size: 12px; }
+  select { font: inherit; padding: 5px; border-radius: 6px; border: 1px solid #dadce0; }
+  .done { text-align: center; padding: 60px 20px; background: #fff; border-radius: 10px; grid-column: 1 / -1; }
+  button.primary kbd { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); color: #fff; }
+  kbd { background: #f1f3f4; border: 1px solid #dadce0; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Review road hazards</h1>
+  <span id="count" class="pill">loading…</span>
+  <span id="onmap" class="pill pot"></span>
+  <span class="grow"></span>
+  <label class="muted">Your name <input id="user" placeholder="anonymous"></label>
+  <button id="update" title="Put the confirmed hazards on the route planner's map">Update map</button>
+  <a href="/">&larr; Route planner</a>
+</header>
+<main id="main"></main>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const COLOUR = { pothole: "#dc2626", crack: "#f59e0b", speed_breaker: "#7c3aed" };
+let ITEMS = [], idx = 0, real = new Set(), MAP = {}, POT = 0;
+$("#user").value = localStorage.getItem("reviewer") || "";
+$("#user").addEventListener("change", () => localStorage.setItem("reviewer", $("#user").value.trim()));
+
+async function load() {
+  const d = await (await fetch("/api/review/queue")).json();
+  ITEMS = d.items; MAP = d.map; POT = d.potholes_on_map; idx = 0;
+  render();
+}
+
+function header() {
+  $("#count").textContent = ITEMS.length ? `${idx + 1} of ${ITEMS.length} to review` : "nothing to review";
+  $("#onmap").textContent = `${POT} potholes on the map`;
+  const b = $("#update");
+  b.disabled = MAP.status === "running";
+  b.textContent = MAP.status === "running" ? "Updating map…"
+    : MAP.reviewed_since_update ? `Update map (${MAP.reviewed_since_update} new reviews)` : "Update map";
+  b.className = MAP.reviewed_since_update && MAP.status !== "running" ? "primary" : "";
+}
+
+function render() {
+  header();
+  const main = $("#main");
+  if (!ITEMS.length || idx >= ITEMS.length) {
+    main.innerHTML = `<div class="done"><h2>All done</h2><p class="muted">No detections are waiting for review.` +
+      (MAP.reviewed_since_update ? ` Press <b>Update map</b> so the route planner uses your answers.` : "") + `</p></div>`;
+    return;
+  }
+  const it = ITEMS[idx];
+  real = new Set();
+  const when = it.ts ? new Date(it.ts).toLocaleDateString() : "";
+  main.innerHTML = `
+    <div>
+      <div class="photo"><img id="img" src="/api/review/photo/${it.id}" alt="street photo"><svg id="svg" viewBox="0 0 1 1" preserveAspectRatio="none"></svg></div>
+      <p class="muted">Photo ${it.id} · ${when} · ${it.source} ·
+        <a href="https://www.openstreetmap.org/?mlat=${it.lat}&mlon=${it.lon}#map=18/${it.lat}/${it.lon}" target="_blank" rel="noopener">${(+it.lat).toFixed(5)}, ${(+it.lon).toFixed(5)}</a></p>
+    </div>
+    <div class="side">
+      <h2>Which boxes are real?</h2>
+      <p class="muted">Click a box (or press its number) to mark it real. Unmarked boxes are saved as false alarms.</p>
+      <div id="rows"></div>
+      <label class="muted">Missed hazard with no box:
+        <select id="missed"><option value="">none</option><option>pothole</option><option>crack</option><option value="speed_breaker">speed breaker</option></select></label>
+      <div class="actions">
+        <button class="primary" id="save">Save <kbd>Enter</kbd></button>
+        <button id="none">None are real <kbd>N</kbd></button>
+        <button id="skip">Skip for now <kbd>S</kbd></button>
+      </div>
+      <p id="err" class="warn"></p>
+    </div>`;
+  const svg = $("#svg");
+  it.boxes.forEach((b, i) => {
+    const [cx, cy, w, h] = b.xywhn, c = COLOUR[b.cls] || "#000";
+    svg.insertAdjacentHTML("beforeend",
+      `<rect class="box" data-i="${i}" x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" stroke="${c}"></rect>`);
+  });
+  // number tags in pixel space so the text is not stretched
+  const img = $("#img");
+  const tags = () => {
+    document.querySelectorAll(".tagwrap").forEach((e) => e.remove());
+    const W = img.clientWidth, H = img.clientHeight;
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    t.setAttribute("class", "tagwrap"); t.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;pointer-events:none");
+    it.boxes.forEach((b, i) => {
+      const x = (b.xywhn[0] - b.xywhn[2] / 2) * W, y = (b.xywhn[1] - b.xywhn[3] / 2) * H;
+      t.insertAdjacentHTML("beforeend", `<rect x="${x}" y="${Math.max(0, y - 20)}" width="26" height="20" fill="${COLOUR[b.cls] || "#000"}"/>
+        <text class="tag" x="${x + 7}" y="${Math.max(0, y - 20) + 15}">${i}</text>`);
+    });
+    img.parentElement.appendChild(t);
+  };
+  img.onload = tags; window.onresize = tags;
+  $("#rows").innerHTML = it.boxes.map((b, i) => `
+    <div class="row" data-i="${i}"><span class="n" style="color:${COLOUR[b.cls]}">${i}</span>
+      <span>${b.cls.replace("_", " ")} <span class="muted">${(100 * b.conf).toFixed(0)}%</span>
+      ${b.artefact ? `<div class="warn">same spot in ${b.artefact} photos from this camera: probably a windscreen mark</div>` : ""}</span>
+      <span class="chk"></span></div>`).join("");
+  document.querySelectorAll(".row, .box").forEach((e) => e.addEventListener("click", () => toggle(+e.dataset.i)));
+  $("#save").onclick = () => save([...real]);
+  $("#none").onclick = () => save([]);
+  $("#skip").onclick = () => { idx++; render(); };
+}
+
+function toggle(i) {
+  real.has(i) ? real.delete(i) : real.add(i);
+  document.querySelectorAll(`[data-i="${i}"]`).forEach((e) => e.classList.toggle("real", real.has(i)));
+  document.querySelector(`.row[data-i="${i}"] .chk`).textContent = real.has(i) ? "✔" : "";
+}
+
+async function save(accept) {
+  const it = ITEMS[idx];
+  const r = await fetch("/api/review/decide", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: it.id, accept, missed: $("#missed").value, user: $("#user").value.trim() }) });
+  const d = await r.json();
+  if (!r.ok) { $("#err").textContent = d.error; return; }
+  MAP.reviewed_since_update = (MAP.reviewed_since_update || 0) + 1;
+  ITEMS.splice(idx, 1);
+  render();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || !ITEMS[idx]) return;
+  if (/^[0-9]$/.test(e.key) && +e.key < ITEMS[idx].boxes.length) toggle(+e.key);
+  else if (e.key === "Enter") save([...real]);
+  else if (e.key.toLowerCase() === "n") save([]);
+  else if (e.key.toLowerCase() === "s") { idx++; render(); }
+});
+
+$("#update").addEventListener("click", async () => {
+  const r = await fetch("/api/review/update-map", { method: "POST" });
+  const d = await r.json();
+  if (!r.ok) { alert(d.error); return; }
+  MAP.status = "running"; header();
+  const poll = async () => {
+    const q = await (await fetch("/api/review/queue")).json();
+    MAP = q.map; POT = q.potholes_on_map; header();
+    if (MAP.status === "running") setTimeout(poll, 3000);
+    else if (MAP.status === "error") alert("Map update failed: " + MAP.error);
+  };
+  setTimeout(poll, 3000);
+});
+
+load();
+</script>
+</body>
+</html>

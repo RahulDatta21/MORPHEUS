@@ -1,0 +1,306 @@
+90 cells of 3 km; 76 need photos (fewer than 15 already)
+=== cell 1/76 (77.48, 12.86, 77.50765, 12.88695) (has 0)
+  [collect] 470 of 488 candidate photos face along the road
+  [collect] 24 of 24 selected Mapillary photos from 4 camera sequence(s) -> inbox (470 candidates in 9 tile(s))
+    total so far 24 photos, 50 s
+=== cell 2/76 (77.50765, 12.86, 77.53531, 12.88695) (has 0)
+  [collect] 1279 of 1361 candidate photos face along the road
+  [collect] 25 of 25 selected Mapillary photos from 12 camera sequence(s) -> inbox (1279 candidates in 9 tile(s))
+    total so far 49 photos, 109 s
+=== cell 3/76 (77.56296, 12.86, 77.59062, 12.88695) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 49 photos, 117 s
+=== cell 4/76 (77.59062, 12.86, 77.61827, 12.88695) (has 0)
+  [collect] 0 of 2 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 49 photos, 125 s
+=== cell 5/76 (77.64593, 12.86, 77.67358, 12.88695) (has 0)
+  [collect] 67 of 78 candidate photos face along the road
+  [collect] 8 of 8 selected Mapillary photos from 1 camera sequence(s) -> inbox (67 candidates in 9 tile(s))
+    total so far 57 photos, 151 s
+=== cell 6/76 (77.67358, 12.86, 77.70124, 12.88695) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 57 photos, 158 s
+=== cell 7/76 (77.70124, 12.86, 77.72889, 12.88695) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 57 photos, 168 s
+=== cell 8/76 (77.72889, 12.86, 77.74, 12.88695) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 6 tile(s))
+    total so far 57 photos, 172 s
+=== cell 9/76 (77.48, 12.88695, 77.50765, 12.9139) (has 0)
+  [collect] 21 of 21 candidate photos face along the road
+  [collect] 2 of 2 selected Mapillary photos from 1 camera sequence(s) -> inbox (21 candidates in 9 tile(s))
+    total so far 59 photos, 188 s
+=== cell 10/76 (77.50765, 12.88695, 77.53531, 12.9139) (has 0)
+  [collect] 319 of 319 candidate photos face along the road
+  [collect] 18 of 18 selected Mapillary photos from 1 camera sequence(s) -> inbox (319 candidates in 9 tile(s))
+    total so far 77 photos, 229 s
+=== cell 11/76 (77.59062, 12.88695, 77.61827, 12.9139) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 77 photos, 244 s
+=== cell 12/76 (77.64593, 12.88695, 77.67358, 12.9139) (has 8)
+  [collect] 503 of 787 candidate photos face along the road
+  [collect] 25 of 25 selected Mapillary photos from 1 camera sequence(s) -> inbox (503 candidates in 9 tile(s))
+    total so far 102 photos, 306 s
+=== cell 13/76 (77.67358, 12.88695, 77.70124, 12.9139) (has 0)
+  [collect] 119 of 198 candidate photos face along the road
+  [collect] 17 of 17 selected Mapillary photos from 2 camera sequence(s) -> inbox (119 candidates in 9 tile(s))
+    total so far 119 photos, 343 s
+=== cell 14/76 (77.70124, 12.88695, 77.72889, 12.9139) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 119 photos, 355 s
+=== cell 15/76 (77.72889, 12.88695, 77.74, 12.9139) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 6 tile(s))
+    total so far 119 photos, 363 s
+=== cell 16/76 (77.48, 12.9139, 77.50765, 12.94085) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 119 photos, 376 s
+=== cell 17/76 (77.50765, 12.9139, 77.53531, 12.94085) (has 13)
+  [collect] 250 of 262 candidate photos face along the road
+  [collect] 14 of 14 selected Mapillary photos from 3 camera sequence(s) -> inbox (250 candidates in 9 tile(s))
+    total so far 133 photos, 406 s
+=== cell 18/76 (77.53531, 12.9139, 77.56296, 12.94085) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 133 photos, 421 s
+=== cell 19/76 (77.56296, 12.9139, 77.59062, 12.94085) (has 9)
+  [collect] 14 of 1103 candidate photos face along the road
+  [collect] 8 of 8 selected Mapillary photos from 4 camera sequence(s) -> inbox (14 candidates in 9 tile(s))
+    total so far 141 photos, 477 s
+=== cell 20/76 (77.59062, 12.9139, 77.61827, 12.94085) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 141 photos, 494 s
+=== cell 21/76 (77.64593, 12.9139, 77.67358, 12.94085) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 141 photos, 505 s
+=== cell 22/76 (77.67358, 12.9139, 77.70124, 12.94085) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 141 photos, 520 s
+=== cell 23/76 (77.70124, 12.9139, 77.72889, 12.94085) (has 0)
+  [collect] 0 of 90 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 141 photos, 538 s
+=== cell 24/76 (77.72889, 12.9139, 77.74, 12.94085) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 6 tile(s))
+    total so far 141 photos, 549 s
+=== cell 25/76 (77.48, 12.94085, 77.50765, 12.9678) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 141 photos, 556 s
+=== cell 26/76 (77.53531, 12.94085, 77.56296, 12.9678) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 141 photos, 571 s
+=== cell 27/76 (77.59062, 12.94085, 77.61827, 12.9678) (has 0)
+  [collect] 3 of 865 candidate photos face along the road
+  [collect] 3 of 3 selected Mapillary photos from 3 camera sequence(s) -> inbox (3 candidates in 9 tile(s))
+    total so far 144 photos, 597 s
+=== cell 28/76 (77.61827, 12.94085, 77.64593, 12.9678) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 144 photos, 618 s
+=== cell 29/76 (77.64593, 12.94085, 77.67358, 12.9678) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 144 photos, 629 s
+=== cell 30/76 (77.67358, 12.94085, 77.70124, 12.9678) (has 0)
+  [collect] 89 of 149 candidate photos face along the road
+  [collect] 10 of 10 selected Mapillary photos from 1 camera sequence(s) -> inbox (89 candidates in 9 tile(s))
+    total so far 154 photos, 659 s
+=== cell 31/76 (77.70124, 12.94085, 77.72889, 12.9678) (has 0)
+  [collect] 42 of 294 candidate photos face along the road
+  [collect] 8 of 8 selected Mapillary photos from 1 camera sequence(s) -> inbox (42 candidates in 9 tile(s))
+    total so far 162 photos, 697 s
+=== cell 32/76 (77.72889, 12.94085, 77.74, 12.9678) (has 2)
+  [collect] 0 of 419 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 6 tile(s))
+    total so far 162 photos, 716 s
+=== cell 33/76 (77.48, 12.9678, 77.50765, 12.99475) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 162 photos, 724 s
+=== cell 34/76 (77.50765, 12.9678, 77.53531, 12.99475) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 162 photos, 733 s
+=== cell 35/76 (77.53531, 12.9678, 77.56296, 12.99475) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 162 photos, 742 s
+=== cell 36/76 (77.56296, 12.9678, 77.59062, 12.99475) (has 0)
+  [collect] 0 of 3 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 162 photos, 759 s
+=== cell 37/76 (77.59062, 12.9678, 77.61827, 12.99475) (has 0)
+  [collect] 0 of 169 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 162 photos, 780 s
+=== cell 38/76 (77.64593, 12.9678, 77.67358, 12.99475) (has 0)
+  [collect] 0 of 140 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 162 photos, 799 s
+=== cell 39/76 (77.70124, 12.9678, 77.72889, 12.99475) (has 0)
+  [collect] 14 of 58 candidate photos face along the road
+  [collect] 4 of 4 selected Mapillary photos from 2 camera sequence(s) -> inbox (14 candidates in 9 tile(s))
+    total so far 166 photos, 831 s
+=== cell 40/76 (77.72889, 12.9678, 77.74, 12.99475) (has 0)
+  [collect] 0 of 185 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 6 tile(s))
+    total so far 166 photos, 841 s
+=== cell 41/76 (77.48, 12.99475, 77.50765, 13.0217) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 166 photos, 847 s
+=== cell 42/76 (77.50765, 12.99475, 77.53531, 13.0217) (has 0)
+  [collect] 451 of 451 candidate photos face along the road
+  [collect] 25 of 25 selected Mapillary photos from 2 camera sequence(s) -> inbox (451 candidates in 9 tile(s))
+    total so far 191 photos, 899 s
+=== cell 43/76 (77.53531, 12.99475, 77.56296, 13.0217) (has 0)
+  [collect] 21 of 22 candidate photos face along the road
+  [collect] 2 of 2 selected Mapillary photos from 1 camera sequence(s) -> inbox (21 candidates in 9 tile(s))
+    total so far 193 photos, 918 s
+=== cell 44/76 (77.56296, 12.99475, 77.59062, 13.0217) (has 0)
+  [collect] 25 of 838 candidate photos face along the road
+  [collect] 5 of 5 selected Mapillary photos from 3 camera sequence(s) -> inbox (25 candidates in 9 tile(s))
+    total so far 198 photos, 955 s
+=== cell 45/76 (77.59062, 12.99475, 77.61827, 13.0217) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 198 photos, 971 s
+=== cell 46/76 (77.61827, 12.99475, 77.64593, 13.0217) (has 0)
+  [collect] 0 of 13 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 198 photos, 991 s
+=== cell 47/76 (77.64593, 12.99475, 77.67358, 13.0217) (has 0)
+  [collect] 1 of 244 candidate photos face along the road
+  [collect] 1 of 1 selected Mapillary photos from 1 camera sequence(s) -> inbox (1 candidates in 9 tile(s))
+    total so far 199 photos, 1010 s
+=== cell 48/76 (77.67358, 12.99475, 77.70124, 13.0217) (has 0)
+  [collect] 1 of 418 candidate photos face along the road
+  [collect] 1 of 1 selected Mapillary photos from 1 camera sequence(s) -> inbox (1 candidates in 9 tile(s))
+    total so far 200 photos, 1026 s
+=== cell 49/76 (77.70124, 12.99475, 77.72889, 13.0217) (has 0)
+  [collect] 0 of 120 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 200 photos, 1035 s
+=== cell 50/76 (77.72889, 12.99475, 77.74, 13.0217) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 6 tile(s))
+    total so far 200 photos, 1040 s
+=== cell 51/76 (77.48, 13.0217, 77.50765, 13.04865) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 200 photos, 1057 s
+=== cell 52/76 (77.50765, 13.0217, 77.53531, 13.04865) (has 11)
+  [collect] 55 of 642 candidate photos face along the road
+  [collect] 6 of 6 selected Mapillary photos from 2 camera sequence(s) -> inbox (55 candidates in 9 tile(s))
+    total so far 206 photos, 1086 s
+=== cell 53/76 (77.61827, 13.0217, 77.64593, 13.04865) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 206 photos, 1105 s
+=== cell 54/76 (77.64593, 13.0217, 77.67358, 13.04865) (has 0)
+  [collect] 0 of 2 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 206 photos, 1118 s
+=== cell 55/76 (77.67358, 13.0217, 77.70124, 13.04865) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 206 photos, 1129 s
+=== cell 56/76 (77.70124, 13.0217, 77.72889, 13.04865) (has 0)
+  [collect] 4 of 69 candidate photos face along the road
+  [collect] 3 of 3 selected Mapillary photos from 1 camera sequence(s) -> inbox (4 candidates in 9 tile(s))
+    total so far 209 photos, 1151 s
+=== cell 57/76 (77.72889, 13.0217, 77.74, 13.04865) (has 0)
+  [collect] 0 of 41 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 6 tile(s))
+    total so far 209 photos, 1157 s
+=== cell 58/76 (77.48, 13.04865, 77.50765, 13.07559) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 209 photos, 1169 s
+=== cell 59/76 (77.53531, 13.04865, 77.56296, 13.07559) (has 0)
+  [collect] 8 of 312 candidate photos face along the road
+  [collect] 2 of 2 selected Mapillary photos from 2 camera sequence(s) -> inbox (8 candidates in 9 tile(s))
+    total so far 211 photos, 1184 s
+=== cell 60/76 (77.56296, 13.04865, 77.59062, 13.07559) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 211 photos, 1195 s
+=== cell 61/76 (77.59062, 13.04865, 77.61827, 13.07559) (has 0)
+  [collect] 1824 of 1930 candidate photos face along the road
+  [collect] 25 of 25 selected Mapillary photos from 9 camera sequence(s) -> inbox (1824 candidates in 9 tile(s))
+    total so far 236 photos, 1253 s
+=== cell 62/76 (77.61827, 13.04865, 77.64593, 13.07559) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 236 photos, 1268 s
+=== cell 63/76 (77.64593, 13.04865, 77.67358, 13.07559) (has 0)
+  [collect] 0 of 8 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 236 photos, 1275 s
+=== cell 64/76 (77.67358, 13.04865, 77.70124, 13.07559) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 236 photos, 1283 s
+=== cell 65/76 (77.70124, 13.04865, 77.72889, 13.07559) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 9 tile(s))
+    total so far 236 photos, 1295 s
+=== cell 66/76 (77.72889, 13.04865, 77.74, 13.07559) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 6 tile(s))
+    total so far 236 photos, 1301 s
+=== cell 67/76 (77.48, 13.07559, 77.50765, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 3 tile(s))
+    total so far 236 photos, 1304 s
+=== cell 68/76 (77.50765, 13.07559, 77.53531, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 3 tile(s))
+    total so far 236 photos, 1307 s
+=== cell 69/76 (77.53531, 13.07559, 77.56296, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 3 tile(s))
+    total so far 236 photos, 1309 s
+=== cell 70/76 (77.56296, 13.07559, 77.59062, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 3 tile(s))
+    total so far 236 photos, 1312 s
+=== cell 71/76 (77.59062, 13.07559, 77.61827, 13.08) (has 0)
+  [collect] 365 of 365 candidate photos face along the road
+  [collect] 8 of 8 selected Mapillary photos from 4 camera sequence(s) -> inbox (365 candidates in 3 tile(s))
+    total so far 244 photos, 1334 s
+=== cell 72/76 (77.61827, 13.07559, 77.64593, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 3 tile(s))
+    total so far 244 photos, 1336 s
+=== cell 73/76 (77.64593, 13.07559, 77.67358, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 3 tile(s))
+    total so far 244 photos, 1340 s
+=== cell 74/76 (77.67358, 13.07559, 77.70124, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 3 tile(s))
+    total so far 244 photos, 1342 s
+=== cell 75/76 (77.70124, 13.07559, 77.72889, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 3 tile(s))
+    total so far 244 photos, 1347 s
+=== cell 76/76 (77.72889, 13.07559, 77.74, 13.08) (has 0)
+  [collect] 0 of 0 candidate photos face along the road
+  [collect] 0 of 0 selected Mapillary photos from 0 camera sequence(s) -> inbox (0 candidates in 2 tile(s))
+    total so far 244 photos, 1350 s
+done: 244 new photos in data/uploads/inbox. Next: python scripts/hazard_agents.py run --no-train

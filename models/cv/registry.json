@@ -1,0 +1,84 @@
+{
+  "champion": "models\\cv\\road_hazards_v5.pt",
+  "versions": [
+    {
+      "version": 1,
+      "path": "models\\cv\\road_hazards_best.pt",
+      "created": "2026-12-10T12:03:45+00:00",
+      "note": "base model: RDD2022 India + speed-breaker set",
+      "trained_on_uploads": 0
+    },
+    {
+      "version": 2,
+      "path": "models\\cv\\road_hazards_v2.pt",
+      "created": "2026-12-10T12:22:54+00:00",
+      "trained_on_uploads": 69,
+      "bengaluru_train": 58,
+      "bengaluru_holdout": 11,
+      "metrics_map50": {
+        "challenger_base": 0.596,
+        "champion_base": 0.58,
+        "challenger_blr": 1.0,
+        "champion_blr": 0.3333
+      },
+      "promoted": false,
+      "demoted": "2026-12-10: 12 of its 17 new pothole boxes on unseen Bengaluru photos sit at the same pixel (x 0.398, y 0.795) of one car dashcam = a windscreen artefact; the Bengaluru hold-out had only 1 hazard box, so its 1.0 mAP50 proved nothing"
+    },
+    {
+      "version": 3,
+      "path": "models\\cv\\road_hazards_v3_s.pt",
+      "created": "2026-12-10T14:10:00+00:00",
+      "note": "YOLO11s, 60 epochs, base data only (RDD2022 India + speed-breaker set)",
+      "trained_on_uploads": 0,
+      "metrics_map50": {
+        "base_test": 0.5898,
+        "base_test_pothole": 0.4077,
+        "champion_base_test": 0.58,
+        "champion_base_test_pothole": 0.3817
+      },
+      "bengaluru_check": "flags 75 of 909 unseen Bengaluru photos (v1: 3); visual check: most are false alarms (mirror/handlebar corners, kerb stripes, flyover ceiling, the windscreen reflection spot of one dashcam); 8 boxes follow the camera",
+      "promoted": false,
+      "decision": "not promoted: +0.01 mAP50 on the base test does not outweigh many more false alarms on real Bengaluru photos"
+    },
+    {
+      "version": 4,
+      "path": "models\\cv\\road_hazards_v4.pt",
+      "created": "2026-12-10T15:48:00+00:00",
+      "note": "YOLO11n fine-tuned from v1 (40 epochs, lr0 0.004) on base + Bengaluru: 49 human-verified photos, 524 synthetic (RDD-India patches pasted in per-camera road zones), 300 hazard-free photos; split by area, test areas held out",
+      "trained_on_uploads": 69,
+      "metrics": {
+        "base_test_mAP50": 0.6052,
+        "base_pothole": 0.3953,
+        "base_crack": 0.4868,
+        "base_speed_breaker": 0.9335,
+        "heldout_fresh_real_found": "5/12 (v1 5/12, v3 5/12)",
+        "heldout_false_alarms": "14 (v1 18, v3 37)",
+        "heldout_precision": "0.26 (v1 0.22, v3 0.12)",
+        "synthetic_recall": "0.544 (v1 0.208)",
+        "human_verified_found": "6/9 (v1 8/9; set selected via v1 flags)"
+      },
+      "evaluation": "scripts/eval_fair_blr.py, results/fair_eval.json, results/adjudication.json (pooled adjudication, 491 photos, 8 held-out areas)",
+      "promoted": true,
+      "promoted_by": "assistant (fair held-out evaluation)"
+    },
+    {
+      "version": 5,
+      "path": "models\\cv\\road_hazards_v5.pt",
+      "created": "2026-12-11T00:57:00+00:00",
+      "note": "YOLO11n fine-tuned from v4 at imgsz 960 (40 epochs, resumed once after a RAM crash at epoch 17) on base + Bengaluru (51 verified, 524 synthetic, 300 hazard-free) + 12 verified EDK India pothole photos; test areas held out",
+      "trained_on_uploads": 83,
+      "metrics": {
+        "base_test_mAP50": 0.613,
+        "base_pothole": 0.4095,
+        "base_crack": 0.4929,
+        "base_speed_breaker": 0.9367,
+        "synthetic_recall": 0.606,
+        "heldout_at_map_conf_0.5": "potholes 4/10 (v4 2/10, v1 1/10), cracks 2/5 (v4 0/5), false alarms on potholes+cracks 2 (v4 0)",
+        "heldout_at_0.25": "all classes 13/19 found, 25 false alarms (v4 11/19, 14)"
+      },
+      "evaluation": "scripts/eval_fair_blr.py, results/fair_eval.json (pooled adjudication, 491 photos, 8 held-out areas)",
+      "promoted": true,
+      "promoted_by": "assistant (fair held-out evaluation)"
+    }
+  ]
+}

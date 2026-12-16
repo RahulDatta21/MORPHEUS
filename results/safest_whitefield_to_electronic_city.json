@@ -1,0 +1,78 @@
+{
+  "from": [
+    "Whitefield",
+    12.9957428,
+    77.7579489
+  ],
+  "to": [
+    "Electronic City",
+    12.8436448,
+    77.6686835
+  ],
+  "routes": [
+    {
+      "name": "shortest",
+      "dist_km": 24.10854042625287,
+      "time_min": 34.292248954938366,
+      "pothole": 0.0,
+      "crack": 0.0,
+      "speed_breaker": 1.8,
+      "hazards": 1.8,
+      "hazards_per_km": 0.075,
+      "unpaved_km": 0.0,
+      "poor_surface_km": 0.0,
+      "photo_coverage": 0.0,
+      "hazard_cost_m": 72.0,
+      "rank": 1,
+      "n_flags": 2
+    },
+    {
+      "name": "fastest",
+      "dist_km": 24.899638593038308,
+      "time_min": 31.731774614196,
+      "pothole": 0.0,
+      "crack": 0.0,
+      "speed_breaker": 1.8,
+      "hazards": 1.8,
+      "hazards_per_km": 0.072,
+      "unpaved_km": 0.0,
+      "poor_surface_km": 0.0,
+      "photo_coverage": 0.0,
+      "hazard_cost_m": 72.0,
+      "rank": 2,
+      "n_flags": 2
+    },
+    {
+      "name": "alternative 1",
+      "dist_km": 28.163072418463337,
+      "time_min": 43.8341336915142,
+      "pothole": 0.0,
+      "crack": 0.0,
+      "speed_breaker": 10.8,
+      "hazards": 10.8,
+      "hazards_per_km": 0.383,
+      "unpaved_km": 0.030569062816698793,
+      "poor_surface_km": 0.0,
+      "photo_coverage": 0.0,
+      "hazard_cost_m": 447.2845314083494,
+      "rank": 3,
+      "n_flags": 12
+    },
+    {
+      "name": "alternative 2",
+      "dist_km": 29.04181108553174,
+      "time_min": 41.440020764123474,
+      "pothole": 0.0,
+      "crack": 0.0,
+      "speed_breaker": 27.36,
+      "hazards": 27.36,
+      "hazards_per_km": 0.942,
+      "unpaved_km": 0.0,
+      "poor_surface_km": 0.0,
+      "photo_coverage": 0.0,
+      "hazard_cost_m": 1094.4,
+      "rank": 4,
+      "n_flags": 30
+    }
+  ]
+}

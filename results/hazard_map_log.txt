@@ -1,0 +1,2 @@
+[landuse] Overpass error (ResponseStatusCodeError); retry 1/5 in 30 s
+  [map] 1266 observations -> 1130 distinct hazards; 0 road segments photographed

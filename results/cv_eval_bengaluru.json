@@ -1,0 +1,24 @@
+[
+  {
+    "model": "models/cv/road_hazards_best.pt",
+    "photos": 69,
+    "positive_boxes": 20,
+    "negative_photos": 49,
+    "mAP50": 0.6304,
+    "recall@0.25": 1.0,
+    "false_alarm_photos@0.25": "49/49",
+    "boxes_on_negatives": 53,
+    "camera_artefact_boxes": 13
+  },
+  {
+    "model": "models/cv/road_hazards_v3_s.pt",
+    "photos": 69,
+    "positive_boxes": 20,
+    "negative_photos": 49,
+    "mAP50": 0.2905,
+    "recall@0.25": 0.5,
+    "false_alarm_photos@0.25": "20/49",
+    "boxes_on_negatives": 23,
+    "camera_artefact_boxes": 0
+  }
+]

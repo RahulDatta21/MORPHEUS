@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengaluru Route Planner</title>
+<link rel="stylesheet" href="/assets/leaflet.css">
+<link rel="stylesheet" href="/style.css?v=10">
+<script>
+  // theme before first paint: the saved choice (shared with /models), else the OS setting
+  (function () {
+    var t = localStorage.getItem("theme");
+    var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+  })();
+</script>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="fab">
+  <button id="report-btn" title="Upload a photo of a pothole, crack or speed breaker">&#128247; Report a road problem</button>
+  <a href="/models" title="Your feedback and how the models learn from it">&#9881; Feedback &amp; models</a>
+</div>
+
+<div id="report" class="modal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b>Report a road problem</b><button class="x" id="report-close" title="Close">&times;</button></div>
+    <div id="report-body"></div>
+  </div>
+</div>
+
+<aside id="panel" data-mode="shortest">
+  <header>
+    <h1>Bengaluru Route Planner</h1>
+    <div id="status" class="status loading">Loading road graphs…</div>
+    <button id="theme" class="theme-btn" type="button" aria-pressed="false" title="Switch to the night map">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+      <span class="sr" id="theme-label">Night map</span></button>
+  </header>
+
+  <div class="modes" role="tablist" aria-label="How do you want to travel?">
+    <button class="mode active" data-mode="shortest" title="Route 1: A* on distance"><span class="m-line"></span><span class="m-name">Shortest</span><span class="m-what">Least distance</span></button>
+    <button class="mode" data-mode="greenest" title="Route 2: cleaner air, greener roads"><span class="m-line"></span><span class="m-name">Greenest</span><span class="m-what">Cleaner air, more trees</span></button>
+    <button class="mode" data-mode="safest" title="Route 3: fewer potholes and hazards"><span class="m-line"></span><span class="m-name">Safest</span><span class="m-what">Fewer potholes</span></button>
+    <button class="mode" data-mode="optimal" title="Route 4: NSGA-II Pareto-optimal trade-offs between distance, time, clean air and safety"><span class="m-line"></span><span class="m-name">Optimal</span><span class="m-what">Best balance of all four</span></button>
+  </div>
+
+  <div id="strength" class="strength" hidden>
+    <div class="strength-row">
+      <span class="lbl">Avoid pollution</span>
+      <div class="seg" id="seg-strength" role="radiogroup" aria-label="Avoid pollution">
+        <button data-s="low" role="radio" aria-checked="false">Low</button>
+        <button data-s="balanced" role="radio" aria-checked="true" class="active">Balanced</button>
+        <button data-s="strong" role="radio" aria-checked="false">Strong</button>
+      </div>
+    </div>
+    <div id="strength-hint" class="strength-hint"></div>
+  </div>
+
+  <div id="avoid" class="strength safety" hidden>
+    <div class="strength-row">
+      <span class="lbl">Avoid potholes</span>
+      <div class="seg" id="seg-avoid" role="radiogroup" aria-label="Avoid potholes">
+        <button data-s="normal" role="radio" aria-checked="true" class="active">Normal</button>
+        <button data-s="strong" role="radio" aria-checked="false">Strong</button>
+        <button data-s="maximum" role="radio" aria-checked="false">Maximum</button>
+      </div>
+    </div>
+    <div id="avoid-hint" class="strength-hint"></div>
+  </div>
+
+  <div id="prefer" class="strength optimal" hidden>
+    <div class="strength-row">
+      <span class="lbl">Prefer</span>
+      <div class="seg" id="seg-prefer" role="radiogroup" aria-label="Prefer">
+        <button data-s="balanced" role="radio" aria-checked="true" class="active">Balanced</button>
+        <button data-s="air" role="radio" aria-checked="false">Clean air</button>
+        <button data-s="safety" role="radio" aria-checked="false">Safety</button>
+        <button data-s="time" role="radio" aria-checked="false">Time</button>
+      </div>
+    </div>
+    <div id="prefer-hint" class="strength-hint"></div>
+  </div>
+
+  <div class="inputs">
+    <div class="dots" aria-hidden="true"><span class="dot src"></span><span class="vline"></span><span class="dot dst"></span></div>
+    <div class="fields">
+      <div class="field">
+        <input id="from" type="text" placeholder="Choose source area   ( / )" autocomplete="off" spellcheck="false"
+               role="combobox" aria-autocomplete="list" aria-expanded="false">
+        <button class="clear" data-for="from" title="Clear" tabindex="-1">&times;</button>
+        <ul class="suggest" id="from-list" role="listbox"></ul>
+      </div>
+      <div class="field">
+        <input id="to" type="text" placeholder="Choose destination area" autocomplete="off" spellcheck="false"
+               role="combobox" aria-autocomplete="list" aria-expanded="false">
+        <button class="clear" data-for="to" title="Clear" tabindex="-1">&times;</button>
+        <ul class="suggest" id="to-list" role="listbox"></ul>
+      </div>
+    </div>
+    <button id="swap" title="Swap source and destination">&#8645;</button>
+  </div>
+
+  <button id="go">Get the shortest route</button>
+  <p class="hint">Or click the map to drop a pin. <a href="/review">Review detected potholes</a></p>
+
+  <section id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Try a trip</h2>
+    <ul>
+      <li><button type="button" data-mode="shortest" data-from="Majestic" data-to="Hebbal">
+        <span class="t-line"></span><span class="t-trip">Majestic to Hebbal</span><span class="t-why">Shortest: 8.7 km, about 14 minutes</span></button></li>
+      <li><button type="button" data-mode="greenest" data-from="Malleshwaram" data-to="Jayanagar">
+        <span class="t-line"></span><span class="t-trip">Malleshwaram to Jayanagar</span><span class="t-why">Greenest: average AQI 15 lower for about 2 km more</span></button></li>
+      <li><button type="button" data-mode="safest" data-from="Banashankari 3rd Stage (south)" data-to="Banashankari 3rd Stage (north)">
+        <span class="t-line"></span><span class="t-trip">Across Banashankari 3rd Stage</span><span class="t-why">Safest: goes round a mapped pothole for 20 m more</span></button></li>
+      <li><button type="button" data-mode="optimal" data-from="Yeshwanthpur" data-to="Indiranagar">
+        <span class="t-line"></span><span class="t-trip">Yeshwanthpur to Indiranagar</span><span class="t-why">Optimal: balances distance, time, air and potholes</span></button></li>
+    </ul>
+  </section>
+
+  <div id="message"></div>
+  <div id="results"></div>
+</aside>
+
+<script src="/assets/leaflet.js"></script>
+<script src="/app.js?v=7"></script>
+<script src="/feedback.js?v=2"></script>
+<script src="/maps.js?v=4"></script>
+<script src="/landing.js?v=2"></script>
+</body>
+</html>

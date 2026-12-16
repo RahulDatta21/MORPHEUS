@@ -1,0 +1,62 @@
+{
+  "model": "models\\cv\\road_hazards_v4.pt",
+  "base": "yolo11n.pt",
+  "epochs": 50,
+  "imgsz": 640,
+  "dataset": "data\\cv\\road_hazards_blr\\train.yaml",
+  "evaluated_at": "2026-12-10T15:53:25+00:00",
+  "val": {
+    "split": "val",
+    "precision": 0.6809,
+    "recall": 0.6098,
+    "mAP50": 0.637,
+    "mAP50_95": 0.3023,
+    "per_class": {
+      "pothole": {
+        "precision": 0.5798,
+        "recall": 0.3872,
+        "mAP50": 0.4239,
+        "mAP50_95": 0.1757
+      },
+      "crack": {
+        "precision": 0.6349,
+        "recall": 0.4858,
+        "mAP50": 0.5372,
+        "mAP50_95": 0.2437
+      },
+      "speed_breaker": {
+        "precision": 0.8279,
+        "recall": 0.9565,
+        "mAP50": 0.9499,
+        "mAP50_95": 0.4874
+      }
+    }
+  },
+  "test": {
+    "split": "test",
+    "precision": 0.6847,
+    "recall": 0.572,
+    "mAP50": 0.6054,
+    "mAP50_95": 0.2892,
+    "per_class": {
+      "pothole": {
+        "precision": 0.5995,
+        "recall": 0.3603,
+        "mAP50": 0.3955,
+        "mAP50_95": 0.1442
+      },
+      "crack": {
+        "precision": 0.5826,
+        "recall": 0.4247,
+        "mAP50": 0.487,
+        "mAP50_95": 0.214
+      },
+      "speed_breaker": {
+        "precision": 0.8719,
+        "recall": 0.931,
+        "mAP50": 0.9336,
+        "mAP50_95": 0.5094
+      }
+    }
+  }
+}

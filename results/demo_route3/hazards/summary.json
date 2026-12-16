@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-14T13:45:29+00:00",
+  "observations": 1276,
+  "hazards": {
+    "crack": {
+      "count": 1,
+      "sum": 0.6
+    },
+    "pothole": {
+      "count": 2,
+      "sum": 2.0
+    },
+    "speed_breaker": {
+      "count": 1130,
+      "sum": 1021.2
+    }
+  },
+  "roads_with_photos": 4,
+  "unpaved_km": 2303.2,
+  "poor_surface_km": 49.7,
+  "network_km_directed": 44513.2
+}

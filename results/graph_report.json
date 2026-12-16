@@ -1,0 +1,60 @@
+{
+  "nodes": 68130,
+  "edges": 178727,
+  "strongly_connected": true,
+  "crs": "EPSG:32643",
+  "retrieval_date": "2026-11-12",
+  "edge_attributes": [
+    "access",
+    "area",
+    "bridge",
+    "est_width",
+    "geometry",
+    "highway",
+    "junction",
+    "lanes",
+    "length",
+    "maxspeed",
+    "name",
+    "oneway",
+    "osmid",
+    "ref",
+    "reversed",
+    "speed_kph",
+    "speed_source",
+    "travel_time",
+    "tunnel",
+    "width"
+  ],
+  "road_type_counts": {
+    "residential": 144032,
+    "tertiary": 19146,
+    "secondary": 7214,
+    "living_street": 3831,
+    "primary": 2344,
+    "unclassified": 600,
+    "trunk": 542,
+    "primary_link": 286,
+    "living_street|residential": 200,
+    "trunk_link": 190,
+    "secondary_link": 188,
+    "tertiary_link": 105,
+    "motorway_link": 16,
+    "residential|tertiary": 12,
+    "motorway": 11,
+    "residential|unclassified": 4,
+    "living_street|tertiary": 2,
+    "road": 2,
+    "primary|primary_link": 1,
+    "residential|secondary": 1
+  },
+  "speed_source_counts": {
+    "imputed_osmnx": 174001,
+    "osm_maxspeed_tag": 4726
+  },
+  "speed_source_share": {
+    "imputed_osmnx": 0.9735574367610937,
+    "osm_maxspeed_tag": 0.026442563238906265
+  },
+  "total_length_km": 10326.817412354134
+}

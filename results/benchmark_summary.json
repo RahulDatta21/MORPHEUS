@@ -1,0 +1,19 @@
+{
+  "n_pairs": 200,
+  "astar_runtime_ms_median": 32.78524999768706,
+  "astar_runtime_ms_p95": 128.84599999670172,
+  "dijkstra_runtime_ms_median": 100.88289999839617,
+  "dijkstra_runtime_ms_p95": 204.6001900002011,
+  "nx_runtime_ms_median": 154.38990000257036,
+  "nx_runtime_ms_p95": 433.2822899996244,
+  "astar_expanded_median": 6383.5,
+  "astar_expanded_p95": 21571.949999999993,
+  "dijkstra_expanded_median": 36685.0,
+  "dijkstra_expanded_p95": 64492.1,
+  "speedup_median_of_per_pair_ratios": 3.0209865041335617,
+  "speedup_ratio_of_medians": 3.0770819196288963,
+  "expansion_reduction_median_ratio": 5.203372655307978,
+  "pairs_costs_differ": 0,
+  "max_cost_diff_astar_dijkstra_m": 0.0,
+  "max_cost_diff_dijkstra_nx_m": 0.0
+}

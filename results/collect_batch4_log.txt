@@ -1,0 +1,12 @@
+=== Uttarahalli
+  [collect] 120 Mapillary photos from 22 camera sequence(s) -> inbox (1319 candidates in 9 tile(s))
+=== Ulsoor
+  [collect] 37 Mapillary photos from 5 camera sequence(s) -> inbox (250 candidates in 9 tile(s))
+=== Wilson Garden
+  [collect] 25 Mapillary photos from 1 camera sequence(s) -> inbox (82 candidates in 9 tile(s))
+=== Hosur Road
+  [collect] 30 Mapillary photos from 1 camera sequence(s) -> inbox (62 candidates in 9 tile(s))
+=== Begur
+  [collect] 19 Mapillary photos from 3 camera sequence(s) -> inbox (60 candidates in 9 tile(s))
+=== RT Nagar
+  [collect] 7 Mapillary photos from 5 camera sequence(s) -> inbox (24 candidates in 9 tile(s))

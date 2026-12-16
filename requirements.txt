@@ -1,0 +1,17 @@
+# Python 3.13 (64-bit). Direct dependencies pinned to versions installed on 2026-11-12.
+folium==0.20.0
+geopandas==1.2.0
+matplotlib==3.11.2
+networkx==3.7
+numpy==2.5.4
+osmnx==2.1.1
+pandas==3.1.1
+pdfplumber==0.11.11
+scikit-learn==1.9.1
+joblib==1.6.0
+pyproj==3.8.0
+pytest==9.2.0
+PyYAML==6.0.3
+requests==2.34.2
+scipy==1.18.1
+shapely==2.2.0

@@ -1,0 +1,13 @@
+[city] 260,190 nodes, 640,854 edges (51 s); crs EPSG:32643
+[city] 572,410 of 640,854 edges inside the land-use box
+[landuse] green: 15549 features
+[landuse] industrial: 1424 features
+[landuse] major_roads: 9089 features
+[features] grid 791 x 894 cells at 50 m
+[edges] 572,410 edges -> data\processed\green_edges_city.csv.gz
+              mean    min    50%    max
+green_local  0.057  0.000  0.000  1.000
+lr_pm10     -0.175 -0.479 -0.138  0.405
+lr_pm25      0.000  0.000  0.000  0.000
+lr_no2       0.000  0.000  0.000  0.000
+done in 82 s

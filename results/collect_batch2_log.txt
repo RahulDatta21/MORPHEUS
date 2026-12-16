@@ -1,0 +1,393 @@
+=== Koramangala
+  [collect] 139 of 154 candidate photos face along the road
+  [collect] 39 Mapillary photos from 1 camera sequence(s) -> inbox (139 candidates in 9 tile(s))
+  [detect] 92325d07a2d9: nothing
+  [detect] 0109e3e7efb6: nothing
+  [detect] 456a2a2b5e78: nothing
+  [detect] 6c3cdeca5fd5: nothing
+  [detect] 949bfff4809b: nothing
+  [detect] 62d9ff3e75ce: nothing
+  [detect] c3fb8fefd8e4: nothing
+  [detect] 9d0b9db09844: nothing
+  [detect] ec89c9169b13: nothing
+  [detect] d63716132ec7: speed_breaker 0.28 (1 to review)
+  [detect] caaa4c301519: nothing
+  [detect] 220572e429dc: nothing
+  [detect] 080c671999f5: nothing
+  [detect] 0a8cbaae2561: nothing
+  [detect] 7cf08d518170: nothing
+  [detect] eca0d0daf41e: speed_breaker 0.29 (1 to review)
+  [detect] af53cdc82962: nothing
+  [detect] e7486c5cd00a: nothing
+  [detect] 017dfc975b4f: nothing
+  [detect] 0b0919928533: nothing
+  [detect] e85b59bdfbee: nothing
+  [detect] 114537bc36f6: nothing
+  [detect] 829636d1b9db: nothing
+  [detect] 0070d3c13370: nothing
+  [detect] 898c610f0b90: nothing
+  [detect] 07c190c13b20: nothing
+  [detect] a59be63bab42: nothing
+  [detect] cabbcc967074: nothing
+  [detect] 2f43122fc062: nothing
+  [detect] cd1e8fbc97fc: nothing
+  [detect] ea19585e440a: nothing
+  [detect] 428e3c3b8871: nothing
+  [detect] 69a3537b78fe: nothing
+  [detect] cb4e4bf4144b: nothing
+  [detect] f80d7dd7c122: nothing
+  [detect] b2f89b21d941: nothing
+  [detect] 229d322dd359: nothing
+  [detect] f4d0d1a8623d: nothing
+  [detect] b6daa9dc56c6: nothing
+=== Whitefield
+  [collect] 46 of 2039 candidate photos face along the road
+  [collect] 24 Mapillary photos from 8 camera sequence(s) -> inbox (46 candidates in 12 tile(s))
+  [detect] 884941ec5d4c: nothing
+  [detect] c3d52f22d397: speed_breaker 0.58 (1 to review)
+  [detect] 0708b9443806: nothing
+  [detect] ee9608f2768a: nothing
+  [detect] d505c82568c8: nothing
+  [detect] e8562765480b: nothing
+  [detect] f02f47824ad5: nothing
+  [detect] fd51d280a0d5: nothing
+  [detect] 09191dc369d5: nothing
+  [detect] 755b55608735: nothing
+  [detect] 1b4e3bf1d489: nothing
+  [detect] 1e7d7adb95cd: speed_breaker 0.34 (1 to review)
+  [detect] 04be34e17747: nothing
+  [detect] dbf39c0a092d: nothing
+  [detect] 1d50f6a0c618: nothing
+  [detect] 0454809ddc65: speed_breaker 0.39 (1 to review)
+  [detect] d52d74e35daf: nothing
+  [detect] 8a4954d440f8: nothing
+  [detect] f7212c8d4dcc: nothing
+  [detect] a619190bbbca: nothing
+  [detect] bb310c6ec93a: nothing
+  [detect] 538069107ed0: nothing
+  [detect] 084f6902cd07: nothing
+  [detect] deeb0000dab9: nothing
+=== HSR Layout
+  [collect] 800 of 1039 candidate photos face along the road
+  [collect] 100 Mapillary photos from 13 camera sequence(s) -> inbox (800 candidates in 12 tile(s))
+  [detect] f8ff666ce3a3: nothing
+  [detect] 1f6393c7e70c: nothing
+  [detect] 9726a2b5b03f: speed_breaker 0.27 (1 to review)
+  [detect] 8b793d6d61e2: nothing
+  [detect] ef9add3a6082: nothing
+  [detect] dda959e7dc75: nothing
+  [detect] 8904e035dbc3: nothing
+  [detect] feaccbbbbbc5: nothing
+  [detect] 88c22b6ea5a5: nothing
+  [detect] b94752ed4cbf: nothing
+  [detect] f9a8a42576af: speed_breaker 0.26 (1 to review)
+  [detect] 1de37908c4a4: nothing
+  [detect] bccbf312ccd7: nothing
+  [detect] 5ebf6fd83e69: nothing
+  [detect] 2ce16a401a2f: nothing
+  [detect] 6f58996fdb8a: nothing
+  [detect] 90029f4df2e2: nothing
+  [detect] ee9db3c31b57: speed_breaker 0.38 (1 to review)
+  [detect] ecf5fe7da06e: speed_breaker 0.26 (1 to review)
+  [detect] df5d84bf4830: nothing
+  [detect] 2ccdc10888a7: pothole 0.41, pothole 0.38 (2 to review)
+  [detect] 19b8776b12e4: nothing
+  [detect] d1206a71e40a: nothing
+  [detect] cce0b1b21376: nothing
+  [detect] 94c3459bce13: nothing
+  [detect] 5f4ae3874ce0: nothing
+  [detect] e200ce48309c: nothing
+  [detect] 9ba8c1833aeb: nothing
+  [detect] 54b102157eeb: speed_breaker 0.52 (1 to review)
+  [detect] 58027e2e94d1: nothing
+  [detect] 7f147e87c291: nothing
+  [detect] 0bdf5f066a95: nothing
+  [detect] 5f6d4ca1a93a: nothing
+  [detect] fc44cabce608: nothing
+  [detect] c533950238d4: nothing
+  [detect] 772c5cf9423d: nothing
+  [detect] 1221e9b0eee2: nothing
+  [detect] 8c3e12dfa0f1: speed_breaker 0.57 (1 to review)
+  [detect] 5670343f3a28: nothing
+  [detect] 27e17422f1c4: nothing
+  [detect] e0798c0543ce: nothing
+  [detect] 9f91bad723f3: nothing
+  [detect] 7462233096e4: nothing
+  [detect] 1c6c4a82f1bc: speed_breaker 0.53, speed_breaker 0.28 (2 to review)
+  [detect] db2ccf106176: nothing
+  [detect] 3660e707642d: nothing
+  [detect] 859afeefc02c: nothing
+  [detect] 0d81f4d80552: nothing
+  [detect] 79c69e3ab54b: nothing
+  [detect] 713565d3c019: nothing
+  [detect] 643edf410875: nothing
+  [detect] ddfaf5093395: nothing
+  [detect] 665d3bc8d7f0: speed_breaker 0.26 (1 to review)
+  [detect] 8b8eb0e06aa5: nothing
+  [detect] 54be3e6e7991: nothing
+  [detect] 7c9b0ebb7b59: nothing
+  [detect] 6e59eb9d9c4a: nothing
+  [detect] 336c0769261d: nothing
+  [detect] eed1181642be: nothing
+  [detect] 66b9dc1a40be: nothing
+  [detect] 2f9d5b6f4636: nothing
+  [detect] 0e311215d181: nothing
+  [detect] c90d3f24e9d7: speed_breaker 0.26 (1 to review)
+  [detect] 98eee0b7e4d8: nothing
+  [detect] 85c9d95433fb: nothing
+  [detect] 20c7106744fa: nothing
+  [detect] e8d2dff8e643: nothing
+  [detect] f38221985d95: nothing
+  [detect] 1e918d9aeb61: nothing
+  [detect] f092ee2c78f9: nothing
+  [detect] 75449cb4ca20: nothing
+  [detect] 2adf95d8de60: speed_breaker 0.30 (1 to review)
+  [detect] e5b45303267e: nothing
+  [detect] 1b357cfa5f61: nothing
+  [detect] cdfbb1ae621f: nothing
+  [detect] a93635c6a0c7: nothing
+  [detect] 3e99021bf86c: nothing
+  [detect] e0217f820f6b: nothing
+  [detect] e2361457b0b6: nothing
+  [detect] c47a666ae9a4: nothing
+  [detect] f8c170de4d7f: nothing
+  [detect] a8b94c18b25e: nothing
+  [detect] 64f930c8749f: nothing
+  [detect] 8f9ad60793b5: nothing
+  [detect] d28e44fa452d: nothing
+  [detect] 62dd13bb4bcf: nothing
+  [detect] 741d45bbe415: nothing
+  [detect] 77d663fd1ff5: speed_breaker 0.31 (1 to review)
+  [detect] 85706c4b3c3c: nothing
+  [detect] 2bcc642610cc: nothing
+  [detect] 96d957a3b998: nothing
+  [detect] a966ad146684: nothing
+  [detect] a602642fd236: nothing
+  [detect] f791ac82975a: nothing
+  [detect] 2585da31bac0: nothing
+  [detect] 1f00941d3e5c: nothing
+  [detect] 7de47f0363bf: nothing
+  [detect] 79879c3d8774: nothing
+  [detect] 38cdd8f04511: nothing
+  [detect] e25b6dad4ebf: nothing
+=== Indiranagar
+  [collect] 263 of 406 candidate photos face along the road
+  [collect] 32 Mapillary photos from 6 camera sequence(s) -> inbox (263 candidates in 9 tile(s))
+  [detect] 3ca0bd6576e5: crack 0.29 (1 to review)
+  [detect] 6b500aabfbd1: nothing
+  [detect] 4cd9c3e4975d: nothing
+  [detect] db440dc1f620: nothing
+  [detect] 8696e09c262a: nothing
+  [detect] b5050610dbc0: nothing
+  [detect] 95cf667712e1: nothing
+  [detect] 6376865a2645: nothing
+  [detect] cbd03408fdc8: nothing
+  [detect] eeb3ade885e0: nothing
+  [detect] 907da9b1f029: nothing
+  [detect] def67f1f45ab: crack 0.37 (1 to review)
+  [detect] 20e27b60b001: nothing
+  [detect] e8c9929b792e: nothing
+  [detect] fce7af2a5de3: nothing
+  [detect] 2761a4da68b9: nothing
+  [detect] 5b7b96b0f33d: nothing
+  [detect] c0ee925c4c8c: nothing
+  [detect] 11f2369ebbfe: nothing
+  [detect] c52c3d46f6d6: nothing
+  [detect] 4bc064caa520: nothing
+  [detect] 7559984d7362: nothing
+  [detect] a99d686d33cd: speed_breaker 0.39 (1 to review)
+  [detect] b9263a7ac1a2: nothing
+  [detect] 02710406ac4f: nothing
+  [detect] 97097575bcb8: nothing
+  [detect] 5322661f8bcc: nothing
+  [detect] aa152e77bdec: nothing
+  [detect] 55d8c9abd9d9: nothing
+  [detect] ce6ff5771050: nothing
+  [detect] 3bd4e7775759: nothing
+  [detect] 16f3ad9a4d6d: speed_breaker 0.27 (1 to review)
+=== Hebbal
+  [collect] 373 of 571 candidate photos face along the road
+  [collect] 37 Mapillary photos from 7 camera sequence(s) -> inbox (373 candidates in 9 tile(s))
+  [detect] 429951526e98: nothing
+  [detect] 4b90d3e3cc2b: nothing
+  [detect] 6dbab6dec41f: nothing
+  [detect] 7a972f4c7b01: nothing
+  [detect] 5f8b8c15dfbb: nothing
+  [detect] f13ab0e6af2e: nothing
+  [detect] f2d60e99979c: nothing
+  [detect] 07b99d1d20d3: nothing
+  [detect] 8a989ca26ef8: nothing
+  [detect] 1726dd6e28ed: nothing
+  [detect] 1a05805957ea: nothing
+  [detect] df0f122feb76: nothing
+  [detect] 5d3aa31661b7: nothing
+  [detect] 3407e7b88c58: nothing
+  [detect] 92036e405557: nothing
+  [detect] 3bed9fe2fceb: nothing
+  [detect] 24e86e3cd543: nothing
+  [detect] 9de1af78ce08: nothing
+  [detect] 78bf19345d11: nothing
+  [detect] 1e757054e1d2: nothing
+  [detect] cc57f7b68c9c: nothing
+  [detect] 260fdafb478b: nothing
+  [detect] 56c1db063697: nothing
+  [detect] a02af4cf0b4e: nothing
+  [detect] 592be7cd4a5f: nothing
+  [detect] d8dfc1dd79d2: crack 0.28 (1 to review)
+  [detect] 9d6168458e0b: nothing
+  [detect] 78271e379eb3: nothing
+  [detect] 4671b0614cb0: nothing
+  [detect] da1b3c33a6f4: nothing
+  [detect] 879a672c519a: nothing
+  [detect] 8c793366cdf2: nothing
+  [detect] fa5bb62c467a: nothing
+  [detect] c2c3499106ce: nothing
+  [detect] cc7f1a8bea76: nothing
+  [detect] 5476643791f0: nothing
+  [detect] 2dba9194f5d0: nothing
+=== Jayanagar
+  [collect] 41 of 58 candidate photos face along the road
+  [collect] 10 Mapillary photos from 1 camera sequence(s) -> inbox (41 candidates in 9 tile(s))
+  [detect] 3fbf71e1a027: nothing
+  [detect] 74ba9bebaf4e: nothing
+  [detect] 192ab30dce68: nothing
+  [detect] 4c0fc1bc5b36: nothing
+  [detect] 54e1b13d78b6: nothing
+  [detect] 54846b41b496: nothing
+  [detect] a16015aa495f: nothing
+  [detect] 2d1cf4abbf79: nothing
+  [detect] 578d4277a518: nothing
+  [detect] 3611b378f061: nothing
+=== Yelahanka
+  [collect] 1313 of 1313 candidate photos face along the road
+  [collect] 100 Mapillary photos from 5 camera sequence(s) -> inbox (1313 candidates in 15 tile(s))
+  [detect] 6612be4364ad: nothing
+  [detect] f1444ca090e4: nothing
+  [detect] cc470c22f339: nothing
+  [detect] 02b11ae76852: nothing
+  [detect] 5e4e0b8de0a9: nothing
+  [detect] 91df1d86199c: nothing
+  [detect] 5920a20a37d0: nothing
+  [detect] 4d814ee2fc60: nothing
+  [detect] a8e2f949758c: nothing
+  [detect] 3dc4c5d00f17: nothing
+  [detect] 5f076ab2aa3b: nothing
+  [detect] b90a208aaeb6: nothing
+  [detect] a3a94636c049: nothing
+  [detect] 91deff46b346: nothing
+  [detect] 4b977b8d85c8: nothing
+  [detect] d7f89e7d58d5: nothing
+  [detect] 5c94e35519fc: nothing
+  [detect] 5efec1712496: nothing
+  [detect] 7917e7688bba: nothing
+  [detect] f225d8f7ba76: nothing
+  [detect] 425915dbe393: nothing
+  [detect] 8cac9f28ce9c: nothing
+  [detect] 14086f6cc0a9: crack 0.29 (1 to review)
+  [detect] 375364f4267a: nothing
+  [detect] 93256e3fe9bb: nothing
+  [detect] e9e10b326282: nothing
+  [detect] e9dd81b8b339: nothing
+  [detect] 915fc8305bc6: nothing
+  [detect] 03f83adedac3: nothing
+  [detect] 0b2f5a2535c7: nothing
+  [detect] 64709cfe847b: nothing
+  [detect] 6eee501c0c91: nothing
+  [detect] fad7b0b4b3be: nothing
+  [detect] fe81680b717e: nothing
+  [detect] ce6259120514: nothing
+  [detect] 0f9b2e64625b: nothing
+  [detect] e15aac537688: nothing
+  [detect] 8864c0ebe3fe: nothing
+  [detect] c281356ec649: nothing
+  [detect] 23976da3d1fc: nothing
+  [detect] 79032d08f631: nothing
+  [detect] 96c214d21d9d: nothing
+  [detect] d002c0ffd530: nothing
+  [detect] 4730cd47059f: nothing
+  [detect] a1c912c37c83: nothing
+  [detect] 6fdabdfd5c2d: nothing
+  [detect] 69f7d407fcf4: nothing
+  [detect] 9ffe60c2ed92: nothing
+  [detect] 8fb5437abf45: nothing
+  [detect] 46394037d190: nothing
+  [detect] 3e4a77e6e128: nothing
+  [detect] c95826f2df9b: nothing
+  [detect] 1108604d4a00: nothing
+  [detect] 75f4ed05b5e5: nothing
+  [detect] 09f9502aa057: nothing
+  [detect] 9e4f4de760b0: nothing
+  [detect] 65efaac2deea: nothing
+  [detect] 992ca8106f60: nothing
+  [detect] 484c455923f4: nothing
+  [detect] 9bb4933382e4: nothing
+  [detect] a2458e4a34b0: nothing
+  [detect] 35f2700abaf7: nothing
+  [detect] 22cbb6a6027e: nothing
+  [detect] 2f28f64e1aa3: nothing
+  [detect] 4dea660ddf0f: nothing
+  [detect] 4b18b53b4034: nothing
+  [detect] 17084507b4f7: nothing
+  [detect] 1356a68f807a: nothing
+  [detect] 3634967f812b: nothing
+  [detect] 6022c53afb8a: nothing
+  [detect] 45a816292458: nothing
+  [detect] 87c1fad7cae6: nothing
+  [detect] 07fc65031ab9: nothing
+  [detect] 78897a424c97: nothing
+  [detect] c4755aca7dc6: nothing
+  [detect] 4794b0741174: nothing
+  [detect] ceb171590f52: nothing
+  [detect] be884a1fe821: pothole 0.29 (1 to review)
+  [detect] 7d0b288d8a87: nothing
+  [detect] c26769b343f5: nothing
+  [detect] 80b4a5a35317: nothing
+  [detect] 2dd0bef79d5e: nothing
+  [detect] 4a58e88a458f: nothing
+  [detect] b61aade6c25e: nothing
+  [detect] 4ea376d947c8: nothing
+  [detect] 7911d5bbeb0f: nothing
+  [detect] 39012d2f8675: nothing
+  [detect] 6cb8df349b38: nothing
+  [detect] de2f8ca3b0a8: nothing
+  [detect] 0803286f1e49: nothing
+  [detect] d44926ed4df5: nothing
+  [detect] 771ef6f7ee71: nothing
+  [detect] 670e3c762fa8: nothing
+  [detect] bbc81915e9f9: nothing
+  [detect] 63969bbeaccd: nothing
+  [detect] e39725e43d3c: nothing
+  [detect] 0d298079cf1a: nothing
+  [detect] b15d07524f0e: nothing
+  [detect] ae5b76f63987: nothing
+  [detect] be10f18c7731: nothing
+=== Majestic
+  [collect] 477 of 536 candidate photos face along the road
+  [collect] 27 Mapillary photos from 11 camera sequence(s) -> inbox (477 candidates in 9 tile(s))
+  [detect] d4429357565e: nothing
+  [detect] d33a92404c3e: nothing
+  [detect] 136fb83088c5: nothing
+  [detect] 2be642f0524c: nothing
+  [detect] b0f9d794102e: nothing
+  [detect] a3d976e35757: pothole 0.25 (1 to review)
+  [detect] dee0bda868b4: nothing
+  [detect] 85bab30acc35: nothing
+  [detect] ce7d51dfe748: nothing
+  [detect] 294adeef4144: nothing
+  [detect] cd245df2d152: nothing
+  [detect] ae28520949c5: nothing
+  [detect] 08f46295bf87: nothing
+  [detect] f11179d476d5: nothing
+  [detect] eb32087ff7d8: nothing
+  [detect] 318c2306c312: nothing
+  [detect] ab7e6d4f016d: nothing
+  [detect] 6b0a42dd915c: nothing
+  [detect] 333823ddf632: nothing
+  [detect] 9397f2ca6223: pothole 0.68, crack 0.33 (2 to review)
+  [detect] f5f82e321443: nothing
+  [detect] 59bc4fad6abd: nothing
+  [detect] eae7c92664e1: nothing
+  [detect] 7e746ad29c2c: nothing
+  [detect] a3c8dcf4a14e: nothing
+  [detect] f33b2b6fa77b: nothing
+  [detect] fd389b6a77e4: nothing

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models and feedback – Bengaluru route planner</title>
+<script>
+  // map theme before first paint: the saved choice, else the OS setting
+  (function () { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; })();
+</script>
+<style>
+  /* ------------------------------------------------------------------ tokens
+     Day map: cool map-paper grey, slate ink, thin road-edge rules.
+     Each route keeps one line colour everywhere (diagram, key, charts, buttons).
+     Type: Bahnschrift (DIN, the road-sign face) for headings and numbers; Segoe UI for prose. */
+  :root {
+    color-scheme: light;
+    --paper: #f3f6f5; --sheet: #fbfcfb; --ink: #1c2b33; --ink-2: #55666e; --ink-3: #7d8c92;
+    --rule: #cfd8d5; --rule-soft: #e2e8e6; --grid: #e6ecea; --neutral: #a9b4b1; --focus: #2456b8;
+    --short: #2456b8; --green: #1e7b4f; --safe: #c4561a; --opt: #6a3fc8;
+    --short-wash: #e6edf9; --green-wash: #e3f1e8; --safe-wash: #fbeadf; --opt-wash: #eee8fa;
+    --ok: #1e7b4f; --bad: #b3261e; --bad-wash: #fbe5e2;
+    --f-display: "Bahnschrift", "DIN Alternate", "D-DIN", "Barlow", "Segoe UI", sans-serif;
+    --f-body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --paper: #10171b; --sheet: #141d22; --ink: #e3eae8; --ink-2: #93a3a9; --ink-3: #6f7f85;
+      --rule: #2a373d; --rule-soft: #212c31; --grid: #1f2a2f; --neutral: #5e6b70; --focus: #7aa5f5;
+      --short: #5b8ff0; --green: #3db07a; --safe: #f08a45; --opt: #9c7bf2;
+      --short-wash: #172440; --green-wash: #13291f; --safe-wash: #33200f; --opt-wash: #221a3a;
+      --ok: #3db07a; --bad: #f28b82; --bad-wash: #3a1d1b;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #10171b; --sheet: #141d22; --ink: #e3eae8; --ink-2: #93a3a9; --ink-3: #6f7f85;
+    --rule: #2a373d; --rule-soft: #212c31; --grid: #1f2a2f; --neutral: #5e6b70; --focus: #7aa5f5;
+    --short: #5b8ff0; --green: #3db07a; --safe: #f08a45; --opt: #9c7bf2;
+    --short-wash: #172440; --green-wash: #13291f; --safe-wash: #33200f; --opt-wash: #221a3a;
+    --ok: #3db07a; --bad: #f28b82; --bad-wash: #3a1d1b;
+  }
+
+  /* ------------------------------------------------------------------ base */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--f-body); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 12px; top: 12px; z-index: 99; background: var(--sheet); padding: 6px 10px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { font-family: var(--f-display); font-weight: 600; margin: 0; letter-spacing: 0; }
+  p { margin: 0; }
+
+  /* ------------------------------------------------------------------ masthead */
+  .mast { border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .mast .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .ident { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .ident a { font-family: var(--f-display); font-size: 14px; color: var(--ink-2); text-decoration: none; }
+  .ident a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .ident h1 { font-size: 22px; font-weight: 600; }
+  .mast nav { margin-left: auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+  .mast nav > a { text-decoration: none; color: var(--ink-2); }
+  .mast nav > a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .reviewer { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+  .reviewer input { width: 132px; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+                    border-radius: 3px; padding: 5px 8px; }
+  .theme-btn { font: 14px var(--f-display); color: var(--ink); background: none; border: 1px solid var(--rule);
+               border-radius: 3px; padding: 5px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .theme-btn:hover { border-color: var(--ink-3); }
+  .theme-btn svg { width: 14px; height: 14px; }
+
+  /* ------------------------------------------------------------------ hero: transit diagram */
+  .hero { padding: 34px 0 6px; }
+  .hero-lede { font-size: 17px; line-height: 1.5; max-width: 58ch; color: var(--ink-2); }
+  .hero-lede strong { color: var(--ink); font-weight: 600; }
+  .diagram { width: 100%; height: auto; display: block; margin: 10px 0 0; overflow: visible; }
+  .diagram .ln { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; transition: stroke-width .15s, opacity .15s; }
+  .diagram .ln-hit { fill: none; stroke: transparent; stroke-width: 34; }
+  .diagram a { cursor: pointer; outline: none; }
+  .diagram a:focus-visible .ln { stroke-width: 14; }
+  .diagram a:focus-visible .st-name { text-decoration: underline; }
+  .diagram:has(a:hover) a:not(:hover) .ln, .diagram:has(a:hover) a:not(:hover) text { opacity: .35; }
+  .diagram a:hover .ln { stroke-width: 13; }
+  .diagram .st { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; }
+  .diagram .st-name { font: 600 21px var(--f-display); fill: var(--ink); }
+  .diagram .st-fig { font: 15px var(--f-display); fill: var(--ink-2); }
+  .diagram .term { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; }
+  .diagram .term-label { font: 14px var(--f-display); fill: var(--ink-2); }
+  .diagram .here { font: 600 12.5px var(--f-display); fill: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .diagram.draw .ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s cubic-bezier(.3,.7,.2,1) forwards; }
+    .diagram.draw a:nth-of-type(2) .ln { animation-delay: .12s; }
+    .diagram.draw a:nth-of-type(3) .ln { animation-delay: .24s; }
+    .diagram.draw a:nth-of-type(4) .ln { animation-delay: .36s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+  }
+  .diagram-list { display: none; list-style: none; padding: 0; margin: 16px 0 0; }
+  .diagram-list a { display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--rule); text-decoration: none; }
+  .diagram-list .sw { grid-row: span 2; align-self: center; height: 8px; border-radius: 4px; }
+  .diagram-list b { font: 600 18px var(--f-display); }
+  .diagram-list span:last-child { color: var(--ink-2); font-size: 14px; }
+
+  /* ------------------------------------------------------------------ line key (tabs) */
+  .key { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .key .wrap { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .key button { appearance: none; border: 0; background: none; color: var(--ink-2); cursor: pointer; font: 16px var(--f-display);
+                padding: 14px 14px 12px; display: flex; align-items: center; gap: 10px; white-space: nowrap; position: relative; }
+  .key button::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 4px; border-radius: 2px 2px 0 0; background: transparent; }
+  .key button:hover { color: var(--ink); }
+  .key button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+  .key button[aria-selected="true"]::after { background: var(--c); }
+  .key .sw { width: 22px; height: 6px; border-radius: 3px; background: var(--c); flex: none; }
+  .key .badge { font: 12.5px var(--f-body); color: var(--ink-2); }
+
+  /* ------------------------------------------------------------------ panels */
+  main { padding: 34px 0 60px; }
+  .panel[hidden] { display: none; }
+  #panel-short { --c: var(--short); --wash: var(--short-wash); }
+  #panel-green { --c: var(--green); --wash: var(--green-wash); }
+  #panel-safe  { --c: var(--safe);  --wash: var(--safe-wash); }
+  #panel-opt   { --c: var(--opt);   --wash: var(--opt-wash); }
+  #o-reps { margin-top: 22px; }
+  .panel-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; padding-bottom: 28px; }
+  .panel-head h2 { font-size: 30px; line-height: 1.15; display: flex; align-items: center; gap: 14px; }
+  .panel-head h2::before { content: ""; width: 34px; height: 10px; border-radius: 5px; background: var(--c); flex: none; }
+  .panel-head .lede { margin-top: 12px; max-width: 64ch; color: var(--ink-2); font-size: 15.5px; }
+  .formula { margin-top: 14px; display: inline-block; font: 15px var(--f-display); color: var(--ink); background: var(--wash);
+             border-radius: 3px; padding: 7px 12px; }
+  .formula var { font-style: italic; }
+
+  /* a real sequence, drawn as stations on the route's line */
+  .stops { list-style: none; margin: 4px 0 0; padding: 0 0 0 4px; position: relative; }
+  .stops::before { content: ""; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 6px; border-radius: 3px; background: var(--c); }
+  .stops li { position: relative; padding: 6px 0 6px 38px; font-size: 14.5px; line-height: 1.4; }
+  .stops li::before { content: ""; position: absolute; left: 4px; top: 50%; width: 14px; height: 14px; margin-top: -10px;
+                      border-radius: 50%; background: var(--sheet); border: 3px solid var(--ink); }
+  .stops-title { font: 600 14px var(--f-display); color: var(--ink-2); margin-bottom: 6px; }
+
+  /* figures sit on the sheet, separated by road-edge rules (no boxes) */
+  .figs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 48px; }
+  .fig { margin: 0; padding: 24px 0 30px; border-top: 1px solid var(--rule); min-width: 0; }
+  .w4 { grid-column: span 4; } .w5 { grid-column: span 5; } .w6 { grid-column: span 6; } .w7 { grid-column: span 7; } .w8 { grid-column: span 8; } .w12 { grid-column: span 12; }
+  .fig-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+  .fig-head h3 { font-size: 19px; font-stretch: 87.5%; flex: 1; min-width: 0; line-height: 1.25; }
+  .fig figcaption { margin-top: 10px; color: var(--ink-2); font-size: 13.5px; max-width: 72ch; }
+  .view { flex: none; font: 13px var(--f-body); color: var(--ink-2); background: none; border: 0; padding: 2px 0; cursor: pointer;
+          text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .view:hover { color: var(--ink); text-decoration-color: var(--ink-3); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
+  .legend i { display: inline-block; width: 14px; height: 6px; border-radius: 3px; margin-right: 7px; vertical-align: 2px; }
+  .legend i.dot { width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+  .legend i.dia { width: 10px; height: 10px; border-radius: 1px; transform: rotate(45deg); vertical-align: -1px; }
+  .legend i.ringed { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4.5px var(--ring); }
+  .legend i.dash { height: 0; border-top: 1.5px dashed var(--ink-2); border-radius: 0; background: none; }
+  .chart { width: 100%; min-height: 40px; }
+  .loading { height: 120px; display: grid; place-items: center; color: var(--ink-3); font-size: 13.5px; border-top: 1px dashed var(--rule); border-bottom: 1px dashed var(--rule); }
+  .loading::after { content: "Loading…"; }
+
+  /* svg chart text */
+  .chart-svg { display: block; overflow: visible; }
+  .chart-svg text { font-family: var(--f-display); }
+  .chart-svg .tick { font-size: 12px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .chart-svg .row-label { font-size: 13.5px; fill: var(--ink); }
+  .chart-svg .val { font-size: 12.5px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .chart-svg .ref-label { font-size: 12px; fill: var(--ink-2); }
+  .chart-svg .axis-label { font-size: 13px; fill: var(--ink-2); }
+  .chart-svg .cell-val { font-size: 14px; font-weight: 600; }
+  .chart-tip { position: fixed; z-index: 50; display: none; pointer-events: none; background: var(--sheet); color: var(--ink);
+               border: 1px solid var(--rule); border-radius: 3px; padding: 8px 11px; font-size: 13px; max-width: 300px; line-height: 1.5;
+               box-shadow: 0 8px 24px rgba(16, 30, 38, .16); }
+  .chart-tip i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+  .chart-tip .tip-note { color: var(--ink-2); margin-top: 3px; }
+  .chart-tip b { font-family: var(--f-display); font-weight: 600; }
+
+  /* numbers in prose figures */
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 4px 0 18px; }
+  .facts div { padding: 14px 16px 14px 0; }
+  .facts div + div { padding-left: 16px; border-left: 1px solid var(--rule-soft); }
+  .facts b { display: block; font: 600 26px/1.15 var(--f-display); }
+  .facts span { font-size: 13px; color: var(--ink-2); }
+  .meter { position: relative; height: 10px; border-radius: 5px; background: var(--wash); margin: 10px 0 6px; overflow: hidden; }
+  .meter div { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--c); }
+  @media (prefers-reduced-motion: no-preference) { .meter div { transition: width .5s ease; } }
+
+  /* tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px 9px 0; vertical-align: top; }
+  th { font: 600 13.5px var(--f-display); color: var(--ink-2); border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+  td { border-bottom: 1px solid var(--rule-soft); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.num { font-family: var(--f-display); }
+  .diff { font-size: 12px; margin-left: 4px; }
+  .better { color: var(--ok); } .worse { color: var(--bad); }
+  .pill { display: inline-block; font-size: 12.5px; line-height: 1; padding: 4px 8px; border-radius: 3px; background: var(--rule-soft); color: var(--ink-2); white-space: nowrap; }
+  .pill.on { background: var(--wash); color: var(--c); font-weight: 600; }
+  .pill.ok { background: var(--green-wash); color: var(--green); }
+  .pill.bad { background: var(--bad-wash); color: var(--bad); }
+  .why { font-size: 13px; color: var(--ink-2); margin-top: 4px; max-width: 70ch; }
+  .sub-title { font: 600 15px var(--f-display); margin: 18px 0 6px; }
+  .sub-title:first-child { margin-top: 0; }
+  .empty { color: var(--ink-2); font-size: 14px; padding: 14px 0; border-top: 1px dashed var(--rule); border-bottom: 1px dashed var(--rule); }
+
+  /* controls */
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+  .btn { font: 600 14.5px var(--f-display); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 3px;
+         padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn:hover { border-color: var(--ink-3); }
+  .btn.primary { background: var(--c); border-color: var(--c); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  :root[data-theme="dark"] .btn.primary { color: #10171b; }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .btn.primary { color: #10171b; } }
+  .btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+  .msg { font-size: 13.5px; color: var(--ink-2); }
+  .msg.ok { color: var(--ok); } .msg.err { color: var(--bad); }
+  .fitbox { margin-top: 16px; padding: 14px 16px; background: var(--wash); border-radius: 3px; }
+  .fitbox input { width: 86px; font: 14px var(--f-display); padding: 5px 7px; border: 1px solid var(--rule); border-radius: 3px; background: var(--sheet); color: var(--ink); text-align: right; }
+  select { font: 14px var(--f-body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: 5px 8px; max-width: 100%; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
+  .controls label { display: flex; align-items: center; gap: 8px; }
+  .settings { margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
+  .settings b { font-family: var(--f-display); color: var(--ink); font-weight: 600; }
+  pre.log { background: #0e1519; color: #dbe4e1; padding: 12px 14px; border-radius: 3px; font: 12px/1.5 Consolas, "Cascadia Mono", monospace; max-height: 260px; overflow: auto; white-space: pre-wrap; margin: 0; }
+
+  /* feedback desk: the forms at the top of the greenest panel */
+  .desk { background: var(--wash); border-top: 0; border-radius: 4px; padding: 22px 24px 24px; margin-bottom: 8px; }
+  .desk h3 { font-size: 21px; }
+  .desk > .why { margin: 4px 0 0; }
+  .desk-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; margin-top: 6px; }
+  .desk-form { min-width: 0; }
+  .desk-form + .desk-form { border-left: 1px solid var(--rule); padding-left: 36px; }
+  .desk-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; margin-top: 10px; }
+  .desk-row label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2); flex: 1 1 140px; min-width: 0; }
+  .desk-row label.grow { flex: 3 1 200px; }
+  .desk-row input:not([type=radio]) { font: 15px var(--f-body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+                                      border-radius: 3px; padding: 7px 9px; width: 100%; }
+  .desk-row input.short { max-width: 140px; }
+  .desk-row .btn { flex: none; }
+  .seg-pick { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg-pick legend { font-size: 13px; color: var(--ink-2); padding: 0; margin-bottom: 4px; }
+  .seg-pick label { flex: none; flex-direction: row; }
+  .seg-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg-pick span { font: 14.5px var(--f-display); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 3px; padding: 7px 12px; cursor: pointer; }
+  .seg-pick input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .seg-pick input[value=green]:checked + span { border-color: var(--green); background: var(--green-wash); font-weight: 600; }
+  .seg-pick input[value=polluted]:checked + span { border-color: var(--safe); background: var(--safe-wash); font-weight: 600; }
+  .opts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  .opt { text-align: left; font: inherit; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 4px; padding: 10px 12px; cursor: pointer; }
+  .opt:hover { border-color: var(--ink-3); }
+  .opt[aria-pressed="true"] { border-color: var(--oc); box-shadow: inset 0 0 0 1px var(--oc); }
+  .opt b { font: 600 16px var(--f-display); display: flex; align-items: center; gap: 8px; }
+  .opt b::before { content: ""; width: 18px; height: 5px; border-radius: 3px; background: var(--oc); }
+  .opt span { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .opt .num-chip { display: inline; color: var(--ink); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    .desk-cols { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .desk-form + .desk-form { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 14px; }
+  }
+  @media (max-width: 720px) { .desk { padding: 18px 16px; } .opts { grid-template-columns: minmax(0, 1fr); } }
+
+  /* hazard colours: the same as the dots on the map */
+  :root { --pothole: #dc2626; --crack: #d97706; --breaker: #7c3aed; }
+  :root[data-theme="dark"] { --pothole: #f26b6b; --crack: #f5b041; --breaker: #a78bfa; }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --pothole: #f26b6b; --crack: #f5b041; --breaker: #a78bfa; } }
+  .hz-filters button[aria-pressed="true"] { border-color: var(--safe); background: var(--safe-wash); }
+  .shot { position: relative; display: inline-block; max-width: 100%; margin-top: 8px; border-radius: 3px; overflow: hidden; line-height: 0; }
+  .shot img { max-width: 100%; max-height: 320px; display: block; }
+  .shot .bx { position: absolute; border: 2.5px solid var(--b); border-radius: 2px; }
+  .shot .bx span { position: absolute; left: -2px; top: -22px; font: 600 12px/1 var(--f-display); color: #fff; background: var(--b); padding: 4px 5px; border-radius: 2px; white-space: nowrap; }
+  .judge { list-style: none; padding: 0; margin: 10px 0 0; }
+  .judge li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule-soft); font-size: 14.5px; }
+  .judge li i { width: 12px; height: 12px; border-radius: 2px; background: var(--b); flex: none; }
+  .judge label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .judge input { width: 17px; height: 17px; accent-color: var(--safe); }
+  .judge select { margin-left: auto; }
+
+  /* feedback tally and timeline */
+  .tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
+  .tally div { padding: 10px 12px 10px 0; }
+  .tally div + div { padding-left: 12px; border-left: 1px solid var(--rule-soft); }
+  .tally b { display: block; font: 600 24px/1.15 var(--f-display); }
+  .tally span { font-size: 13px; color: var(--ink-2); }
+  .feed-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 6px; }
+  .feed-filters button { font: 14px var(--f-display); color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 5px 11px; cursor: pointer; }
+  .feed-filters button:hover { color: var(--ink); border-color: var(--ink-3); }
+  .feed-filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--green); background: var(--green-wash); font-weight: 600; }
+  .feed { margin-top: 6px; }
+  .feed-day { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 18px; padding-top: 14px; }
+  .feed-day h4 { font: 600 15px/1.3 var(--f-display); margin: 2px 0 0; position: sticky; top: 56px; align-self: start; }
+  .feed-day h4 span { display: block; font: 13px var(--f-body); color: var(--ink-3); }
+  .feed-day ol { list-style: none; margin: 0; padding: 0 0 10px 22px; border-left: 2px solid var(--rule); }
+  .entry { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; padding: 7px 0; }
+  .entry::before { content: ""; position: absolute; left: -29px; top: 12px; width: 12px; height: 12px; border-radius: 50%;
+                   background: var(--dot); box-shadow: 0 0 0 3px var(--paper); }
+  .entry.report::before { border-radius: 2px; transform: rotate(45deg); width: 11px; height: 11px; left: -28.5px; }
+  .entry time { font: 13.5px var(--f-display); color: var(--ink-3); font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .entry .what { font-size: 14.5px; }
+  .entry .what b { font-weight: 600; }
+  .entry .said { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+  .entry .said q { quotes: "“" "”"; }
+  .entry .who { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+  .entry .who .pill { font-size: 11px; padding: 2px 6px; margin-left: 6px; vertical-align: 1px; }
+  .num-chip { font-family: var(--f-display); font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) {
+    .feed-day { grid-template-columns: 1fr; }
+    .feed-day h4 { position: static; margin-bottom: 6px; }
+    .tally { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  footer { border-top: 1px solid var(--rule); color: var(--ink-3); font-size: 13px; padding: 18px 0 30px; }
+
+  /* ------------------------------------------------------------------ small screens */
+  @media (max-width: 900px) {
+    .panel-head { grid-template-columns: 1fr; gap: 22px; }
+    .figs { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+    .w4, .w5, .w6, .w7, .w8, .w12 { grid-column: 1 / -1; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px; }
+    .diagram { display: none; }
+    .diagram-list { display: block; }
+    .reviewer span { display: none; }
+    .panel-head h2 { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#sheet">Skip to the figures</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="ident">
+      <a href="/">Bengaluru route planner</a>
+      <h1>Models and feedback</h1>
+    </div>
+    <nav aria-label="Pages">
+      <a href="/">Plan a route</a>
+      <a href="/review">Review detections</a>
+      <label class="reviewer" title="Saved with the feedback and reviews you give"><span>Reviewing as</span>
+        <input id="who" placeholder="your name" maxlength="40" autocomplete="nickname"></label>
+      <button class="theme-btn" id="theme" type="button" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <span id="theme-label">Night map</span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-lede">
+  <div class="wrap">
+    <p class="hero-lede" id="hero-lede">Every trip in the planner can take one of <strong>four lines</strong> across the same road network. Pick a line to see the model behind it, how well it works, and the feedback that shapes it.</p>
+    <svg class="diagram" id="diagram" viewBox="0 0 1120 330" role="group" aria-label="The four routes; select one to open its panel"></svg>
+    <ul class="diagram-list" id="diagram-list"></ul>
+  </div>
+</section>
+
+<nav class="key" aria-label="Routes">
+  <div class="wrap" role="tablist" id="key">
+    <button role="tab" data-tab="short" style="--c: var(--short)"><span class="sw"></span>Shortest</button>
+    <button role="tab" data-tab="green" style="--c: var(--green)"><span class="sw"></span>Greenest <span class="badge" id="badge-green"></span></button>
+    <button role="tab" data-tab="safe" style="--c: var(--safe)"><span class="sw"></span>Safest <span class="badge" id="badge-safe"></span></button>
+    <button role="tab" data-tab="opt" style="--c: var(--opt)"><span class="sw"></span>Optimal <span class="badge" id="badge-opt"></span></button>
+  </div>
+</nav>
+
+<main id="sheet">
+  <div class="wrap">
+
+  <!-- ============================================================ SHORTEST -->
+  <section class="panel" id="panel-short" role="tabpanel" aria-label="Shortest route" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Shortest route</h2>
+        <p class="lede">A* search on road length, guided by the straight-line distance to the destination. That guess never overestimates, so A* always returns the shortest route. It is checked against our own Dijkstra and the networkx library on 200 random trips across central Bengaluru.</p>
+        <p class="formula">f(<var>n</var>) = road distance so far + straight-line distance to the destination</p>
+      </div>
+      <div>
+        <p class="stops-title">How a route is found</p>
+        <ol class="stops">
+          <li>Snap the two places to the nearest junctions</li>
+          <li>Expand the junction with the lowest f(n)</li>
+          <li>Stop when the destination is expanded</li>
+          <li>Walk back along the parent links</li>
+        </ol>
+      </div>
+    </div>
+    <div class="figs">
+      <figure class="fig w12">
+        <div class="facts" id="b-facts"></div>
+      </figure>
+      <figure class="fig w8">
+        <div class="fig-head"><h3>Junctions searched per trip</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i class="dot" style="background:var(--short)"></i>A*</span><span><i class="dot" style="background:var(--neutral)"></i>Dijkstra</span></div>
+        <div class="chart" id="ch-bench"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="bench-cap">Dijkstra spreads out in every direction; A* heads for the destination, so it searches far fewer junctions on long trips.</figcaption>
+      </figure>
+      <figure class="fig w4">
+        <div class="fig-head"><h3>Search time, median trip</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-bench-time"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption>Search only, on one laptop core. All three return routes of the same length.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ GREENEST -->
+  <section class="panel" id="panel-green" role="tabpanel" aria-label="Greenest route" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Greenest route</h2>
+        <p class="lede">Every road gets an estimated AQI from 11 KSPCB monitoring stations and the land use around it. The route then accepts a short detour for cleaner air and greener roads. Your route choices tune how big that detour may be. Your road reports correct single roads.</p>
+        <p class="formula" id="g-formula">cost = length × (1 + α·pollution + β·(1 − green) + γ·P(AQI &gt; 100))</p>
+      </div>
+      <div>
+        <p class="stops-title">How your feedback reaches the route</p>
+        <ol class="stops">
+          <li>Ask the planner for a greenest route</li>
+          <li>Say which of the two routes you would take</li>
+          <li>Click a road that looks greener or dirtier than shown</li>
+          <li>Fit new weights here, check them, and apply</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="figs">
+      <section class="fig w12 desk" id="give-feedback" aria-labelledby="desk-title">
+        <h3 id="desk-title">Give feedback</h3>
+        <p class="why">Your answers go straight into the feedback the greenest route learns from. You can also do this on the map: ask for a greenest route, or click any road.</p>
+        <div class="desk-cols">
+          <form class="desk-form" id="f-choice" autocomplete="off">
+            <p class="sub-title">Which route would you take?</p>
+            <div class="desk-row">
+              <label>From <input name="from" list="place-list" required placeholder="e.g. Jayanagar"></label>
+              <label>To <input name="to" list="place-list" required placeholder="e.g. Hebbal"></label>
+              <button class="btn" type="submit">Compare routes</button>
+            </div>
+            <div id="f-choice-opts"></div>
+            <p class="msg" id="f-choice-msg" role="status"></p>
+          </form>
+          <form class="desk-form" id="f-report" autocomplete="off">
+            <p class="sub-title">Report a road</p>
+            <div class="desk-row">
+              <label class="grow">Where <input name="place" list="place-list" placeholder="a place, or lat,lon"></label>
+              <button class="btn" type="button" id="f-here">Use my location</button>
+            </div>
+            <div class="desk-row">
+              <fieldset class="seg-pick"><legend>The road looks</legend>
+                <label><input type="radio" name="label" value="green"><span>Greener than the map</span></label>
+                <label><input type="radio" name="label" value="polluted"><span>Dirtier than the map</span></label>
+              </fieldset>
+            </div>
+            <div class="desk-row">
+              <label>Your AQI reading <input name="aqi" type="number" min="0" max="1000" step="1" placeholder="optional" class="short"></label>
+              <label class="grow">Note <input name="note" maxlength="300" placeholder="optional, e.g. dust from road work"></label>
+            </div>
+            <div class="desk-row"><button class="btn primary" type="submit">Save report</button></div>
+            <p class="msg" id="f-report-msg" role="status"></p>
+          </form>
+        </div>
+        <datalist id="place-list"></datalist>
+      </section>
+
+      <figure class="fig w7">
+        <div class="fig-head"><h3>Weights the greenest route uses</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i style="background:var(--green)"></i>In use</span><span><i style="background:var(--neutral)"></i>Default in config.yaml</span></div>
+        <div class="chart" id="ch-weights"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="g-source">How much detour one unit of each factor is worth.</figcaption>
+        <div class="actions">
+          <button class="btn primary" id="g-fit" type="button">Fit weights from choices</button>
+          <button class="btn" id="g-flags" type="button">Apply road reports</button>
+          <button class="btn" id="g-reset" type="button">Restore defaults</button>
+          <span class="msg" id="g-msg" role="status"></span>
+        </div>
+        <div id="g-fitbox"></div>
+      </figure>
+      <figure class="fig w5">
+        <div class="fig-head"><h3>Feedback so far</h3></div>
+        <div class="tally" id="g-tally"></div>
+        <p class="sub-title">Which route people took</p>
+        <div class="legend"><span><i style="background:var(--green)"></i>Greenest</span><span><i style="background:var(--neutral)"></i>Shortest</span></div>
+        <div class="chart" id="ch-choices"></div>
+        <p class="sub-title">What road reports said</p>
+        <div class="legend"><span><i style="background:var(--green)"></i>Greener than the map</span><span><i style="background:var(--safe)"></i>Dirtier than the map</span></div>
+        <div class="chart" id="ch-report-split"></div>
+        <figcaption id="g-choice-cap"></figcaption>
+      </figure>
+
+      <figure class="fig w8">
+        <div class="fig-head"><h3>Bengaluru's air through the year</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i style="background:var(--green)"></i>City average AQI</span><span><i style="background:var(--green);opacity:.22;height:10px"></i>Cleanest to dirtiest station</span><span><i class="dash"></i>AQI 100, moderate above</span></div>
+        <div class="chart" id="ch-air"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="air-cap"></figcaption>
+      </figure>
+      <figure class="fig w4">
+        <div class="fig-head"><h3>Model against the city average</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i style="background:var(--green)"></i>Our model</span><span><i style="background:var(--neutral)"></i>City average</span></div>
+        <div class="chart" id="ch-ml"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="ml-cap">Each station is hidden from training and then predicted. Higher is better.</figcaption>
+      </figure>
+
+      <figure class="fig w6">
+        <div class="fig-head"><h3>Average AQI at each station</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-stations"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption>October 2025 to September 2026, daily station reports.</figcaption>
+      </figure>
+      <figure class="fig w6">
+        <div class="fig-head"><h3>What the model looks at</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-importance"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption>How much the error grows when one feature is shuffled. Green cover close to the road matters most.</figcaption>
+      </figure>
+
+      <figure class="fig w5">
+        <div class="fig-head"><h3>Predicted AQI class against the real one</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-confusion"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption>Station-days at stations the model never saw. The diagonal is correct.</figcaption>
+      </figure>
+      <figure class="fig w7">
+        <div class="fig-head"><h3>People's AQI readings against the model</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i class="dot" style="background:var(--green)"></i>Reported greener</span><span><i class="dot" style="background:var(--safe)"></i>Reported dirtier</span><span><i class="dash"></i>Reading equals the model</span></div>
+        <div class="chart" id="ch-readings"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="readings-cap"></figcaption>
+      </figure>
+
+      <figure class="fig w8">
+        <div class="fig-head"><h3>Feedback per day</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i style="background:var(--green)"></i>Route choices</span><span><i style="background:var(--safe)"></i>Road reports</span></div>
+        <div class="chart" id="ch-feed-days"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="feed-days-cap"></figcaption>
+      </figure>
+      <figure class="fig w4">
+        <div class="fig-head"><h3>Greener route taken, by its detour</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-detour"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="detour-cap"></figcaption>
+      </figure>
+
+      <figure class="fig w12">
+        <div class="fig-head"><h3>Feedback timeline</h3></div>
+        <p class="why" id="g-feed-note"></p>
+        <div class="feed-filters" role="group" aria-label="Show">
+          <button type="button" data-f="all" aria-pressed="true">Everything</button>
+          <button type="button" data-f="choice" aria-pressed="false">Route choices</button>
+          <button type="button" data-f="report" aria-pressed="false">Road reports</button>
+          <button type="button" data-f="dirtier" aria-pressed="false">Dirtier roads</button>
+          <button type="button" data-f="greener" aria-pressed="false">Greener roads</button>
+          <button type="button" data-f="comment" aria-pressed="false">With a comment</button>
+        </div>
+        <div id="g-feed" class="feed"></div>
+        <button class="btn" id="g-feed-more" type="button" hidden>Show more</button>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ SAFEST -->
+  <section class="panel" id="panel-safe" role="tabpanel" aria-label="Safest route" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Safest route</h2>
+        <p class="lede" id="s-lede">A YOLO detector looks for potholes, cracks and speed breakers in street photos. Uncertain detections, and every one from Mapillary photos, wait for a person to confirm them; the safest route then avoids the hazards on the map. Every confirmed photo becomes training data. A retrained detector becomes active only if it does at least as well on Bengaluru photos it has never seen.</p>
+      </div>
+      <div>
+        <p class="stops-title">From photo to route</p>
+        <ol class="stops">
+          <li>A photo is uploaded or collected</li>
+          <li>The detector draws boxes</li>
+          <li>A person confirms what is real</li>
+          <li>The hazard map is updated</li>
+          <li>Retrain, then test on unseen areas</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="figs">
+      <section class="fig w12 desk" id="report-hazard" aria-labelledby="hz-desk-title">
+        <h3 id="hz-desk-title">Report a road problem</h3>
+        <p class="why">Upload a photo of a pothole, crack or speed breaker, or of a pothole that has been fixed. The detector marks what it sees; you say what is real. Confirmed hazards reach the map after Update the map, and the photo helps train the next detector.</p>
+        <div class="desk-cols">
+          <form class="desk-form" id="f-photo" autocomplete="off">
+            <div class="desk-row">
+              <label class="grow">Photo <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+            </div>
+            <div class="desk-row">
+              <label class="grow">Where <input name="place" list="place-list" placeholder="taken from the photo if it has GPS"></label>
+              <button class="btn" type="button" id="f-photo-here">Use my location</button>
+            </div>
+            <div class="desk-row"><button class="btn primary" type="submit">Check the photo</button></div>
+            <p class="msg" id="f-photo-msg" role="status"></p>
+          </form>
+          <div class="desk-form" id="f-photo-result" aria-live="polite">
+            <p class="sub-title">What the detector sees</p>
+            <p class="why">Your photo appears here with the detector's boxes.</p>
+          </div>
+        </div>
+      </section>
+
+      <figure class="fig w12">
+        <div class="facts" id="s-facts"></div>
+        <div style="max-width: 640px">
+          <p id="s-progress-txt" style="font-size:14.5px"></p>
+          <div class="meter" role="progressbar" aria-label="Verified photos towards the next retraining" id="s-meter" aria-valuemin="0"><div id="s-progress" style="width:0"></div></div>
+        </div>
+        <div class="actions">
+          <a class="btn" id="s-review" href="/review">Review detections</a>
+          <button class="btn" id="h-map" type="button">Update the map</button>
+          <button class="btn" id="h-train" type="button">Retrain the detector</button>
+          <span class="msg" id="h-msg" role="status"></span>
+        </div>
+      </figure>
+
+      <figure class="fig w6">
+        <div class="fig-head"><h3>Test score of each detector version</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i style="background:var(--safe)"></i>All hazards</span><span><i style="background:var(--neutral)"></i>Potholes only</span></div>
+        <div class="chart" id="ch-versions"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption>mAP50 on the base test set; higher is better. Potholes are the hardest class.</figcaption>
+      </figure>
+      <figure class="fig w6">
+        <div class="fig-head"><h3>Fair test on unseen Bengaluru areas</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i style="background:var(--safe)"></i>Real hazards found</span><span><i style="background:var(--neutral)"></i>False alarms</span></div>
+        <div class="chart" id="ch-fair"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="fair-cap"></figcaption>
+      </figure>
+
+      <figure class="fig w12">
+        <div class="fig-head"><h3>Where the hazard map's evidence comes from</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-evidence"></div>
+        <div class="legend" id="ev-legend" style="margin-top:10px"></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="ev-cap"></figcaption>
+      </figure>
+
+      <figure class="fig w5">
+        <div class="fig-head"><h3>Feedback so far</h3></div>
+        <div class="tally" id="hz-tally"></div>
+        <p class="sub-title">What people's photos showed</p>
+        <div class="chart" id="ch-hz-split"></div>
+        <div class="legend" id="hz-split-legend" style="margin-top:8px"></div>
+        <figcaption id="hz-split-cap"></figcaption>
+      </figure>
+      <figure class="fig w7">
+        <div class="fig-head"><h3>Did people agree with the detector?</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i style="background:var(--safe)"></i>Real</span><span><i style="background:var(--neutral)"></i>Wrong</span></div>
+        <div class="chart" id="ch-hz-agree"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="hz-agree-cap"></figcaption>
+      </figure>
+
+      <figure class="fig w6">
+        <div class="fig-head"><h3>The detector is right more often when it is sure</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-hz-conf"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="hz-conf-cap"></figcaption>
+      </figure>
+      <figure class="fig w6">
+        <div class="fig-head"><h3>Why detections were wrong</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-hz-reasons"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="hz-reasons-cap"></figcaption>
+      </figure>
+
+      <figure class="fig w12">
+        <div class="fig-head"><h3>Feedback per day</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i style="background:var(--safe)"></i>Photo reports</span><span><i style="background:var(--neutral)"></i>Review sessions</span><span><i style="background:var(--green)"></i>Repaired potholes</span></div>
+        <div class="chart" id="ch-hz-days"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="hz-days-cap"></figcaption>
+      </figure>
+
+      <figure class="fig w12">
+        <div class="fig-head"><h3>Feedback timeline</h3></div>
+        <p class="why" id="hz-feed-note"></p>
+        <div class="feed-filters hz-filters" role="group" aria-label="Show">
+          <button type="button" data-f="all" aria-pressed="true">Everything</button>
+          <button type="button" data-f="photo" aria-pressed="false">Photo reports</button>
+          <button type="button" data-f="review" aria-pressed="false">Reviews</button>
+          <button type="button" data-f="repaired" aria-pressed="false">Repaired</button>
+          <button type="button" data-f="pothole" aria-pressed="false">Potholes</button>
+          <button type="button" data-f="note" aria-pressed="false">With a note</button>
+        </div>
+        <div id="hz-feed" class="feed"></div>
+        <button class="btn" id="hz-feed-more" type="button" hidden>Show more</button>
+      </figure>
+
+      <figure class="fig w12">
+        <div class="fig-head"><h3>Detector versions</h3></div>
+        <div id="s-versions"></div>
+        <div id="s-log"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ OPTIMAL -->
+  <section class="panel" id="panel-opt" role="tabpanel" aria-label="Optimal route" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Optimal route</h2>
+        <p class="lede">Each of the other three lines minimises one thing. The optimal route weighs four at once: distance, travel time, air pollution and road hazards. NSGA-II, a genetic algorithm, finds every route that no other route beats on all four. That set is the Pareto front. The planner then recommends the route closest to the best on every goal.</p>
+        <p class="settings" id="o-settings"></p>
+      </div>
+      <div>
+        <p class="stops-title">One NSGA-II generation</p>
+        <ol class="stops">
+          <li>Start from the routes of the other three lines</li>
+          <li>Cross two routes where they share a junction</li>
+          <li>Mutate: re-route a stretch of a route</li>
+          <li>Sort into fronts and keep the most spread out</li>
+          <li>After the last generation, recommend one</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="figs">
+      <figure class="fig w12">
+        <div class="fig-head"><h3>Pareto front explorer</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="controls">
+          <label>Trip <select id="o-trip"></select></label>
+          <label>Across <select id="o-x"></select></label>
+          <label>Up <select id="o-y"></select></label>
+        </div>
+        <div class="legend" id="o-legend"></div>
+        <div class="chart" id="ch-front"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption id="o-cap"></figcaption>
+        <div id="o-reps"></div>
+      </figure>
+
+      <figure class="fig w7">
+        <div class="fig-head"><h3>How much of the trade-off space each answer covers</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="legend"><span><i class="dot" style="background:var(--neutral)"></i>Lines 1 to 3 alone</span><span><i class="dot" style="background:var(--opt)"></i>After NSGA-II</span></div>
+        <div class="chart" id="ch-hv"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption>Hypervolume: the share of the space of possible trade-offs that the routes dominate. Higher is better.</figcaption>
+      </figure>
+      <figure class="fig w5">
+        <div class="fig-head"><h3>Pareto-optimal routes per trip</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-size"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption>Longer trips through dense road networks offer more distinct compromises.</figcaption>
+      </figure>
+      <figure class="fig w12">
+        <div class="fig-head"><h3 id="conv-title">Front quality, generation by generation</h3><button class="view" type="button">Show numbers</button></div>
+        <div class="chart" id="ch-conv"><div class="loading"></div></div>
+        <div class="tbl" hidden></div>
+        <figcaption>Generation 0 is the routes of the other three lines. Most of the gain comes in the first generation; later ones add further compromises.</figcaption>
+      </figure>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer><div class="wrap" id="foot">Road graph © OpenStreetMap contributors (ODbL). Air quality: KSPCB continuous monitoring stations.</div></footer>
+
+<script src="/charts.js?v=2"></script>
+<script src="/models.js?v=2"></script>
+</body>
+</html>

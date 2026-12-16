@@ -1,0 +1,78 @@
+{
+  "from": [
+    "HSR Layout",
+    12.9116225,
+    77.6388622
+  ],
+  "to": [
+    "Hebbal",
+    13.0382184,
+    77.5919
+  ],
+  "routes": [
+    {
+      "name": "alternative 2",
+      "dist_km": 19.451207327851414,
+      "time_min": 31.78981383777227,
+      "pothole": 0.0,
+      "crack": 0.0,
+      "speed_breaker": 2.79,
+      "hazards": 2.79,
+      "hazards_per_km": 0.143,
+      "unpaved_km": 0.0,
+      "poor_surface_km": 0.0,
+      "photo_coverage": 0.0,
+      "hazard_cost_m": 111.6,
+      "rank": 1,
+      "n_flags": 3
+    },
+    {
+      "name": "alternative 1",
+      "dist_km": 18.994315310606016,
+      "time_min": 30.320679748076188,
+      "pothole": 0.0,
+      "crack": 0.0,
+      "speed_breaker": 3.69,
+      "hazards": 3.69,
+      "hazards_per_km": 0.194,
+      "unpaved_km": 0.0,
+      "poor_surface_km": 0.0,
+      "photo_coverage": 0.0,
+      "hazard_cost_m": 147.6,
+      "rank": 2,
+      "n_flags": 4
+    },
+    {
+      "name": "shortest",
+      "dist_km": 18.16684946427868,
+      "time_min": 28.19754774164335,
+      "pothole": 0.0,
+      "crack": 0.0,
+      "speed_breaker": 4.5,
+      "hazards": 4.5,
+      "hazards_per_km": 0.248,
+      "unpaved_km": 0.0,
+      "poor_surface_km": 0.0,
+      "photo_coverage": 0.0,
+      "hazard_cost_m": 180.0,
+      "rank": 3,
+      "n_flags": 5
+    },
+    {
+      "name": "fastest",
+      "dist_km": 20.344736823695996,
+      "time_min": 25.431747942321703,
+      "pothole": 0.0,
+      "crack": 0.0,
+      "speed_breaker": 4.59,
+      "hazards": 4.59,
+      "hazards_per_km": 0.226,
+      "unpaved_km": 0.0,
+      "poor_surface_km": 0.0,
+      "photo_coverage": 0.0,
+      "hazard_cost_m": 183.6,
+      "rank": 4,
+      "n_flags": 5
+    }
+  ]
+}

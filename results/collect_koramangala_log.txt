@@ -1,0 +1,47 @@
+area Koramangala bbox (77.6103, 12.9223, 77.6379, 12.9492)
+  [collect] 22 Mapillary photos -> inbox (154 new candidates in 9 tile(s))
+  [ingest] mly_1000436452035999.jpg -> 92325d07a2d9 at (12.92481, 77.63314), 2025-03-14T03:39:48+00:00
+  [ingest] mly_1154699412790965.jpg -> 1de37908c4a4 at (12.92423, 77.62958), 2025-03-14T03:39:13+00:00
+  [ingest] mly_1165433481870610.jpg -> 6c3cdeca5fd5 at (12.92487, 77.63343), 2025-03-14T03:39:55+00:00
+  [ingest] mly_1168665304992145.jpg -> 949bfff4809b at (12.92451, 77.63133), 2025-03-14T03:39:30+00:00
+  [ingest] mly_1171986634483191.jpg -> 62d9ff3e75ce at (12.92377, 77.62725), 2025-03-14T03:37:35+00:00
+  [ingest] mly_1185775599628269.jpg -> ec89c9169b13 at (12.92388, 77.62778), 2025-03-14T03:37:42+00:00
+  [ingest] mly_1240432537718328.jpg -> cce0b1b21376 at (12.92430, 77.63019), 2025-03-14T03:39:19+00:00
+  [ingest] mly_1282293793070480.jpg -> caaa4c301519 at (12.92461, 77.63193), 2025-03-14T03:39:36+00:00
+  [ingest] mly_1352844616138073.jpg -> 220572e429dc at (12.92466, 77.63224), 2025-03-14T03:39:39+00:00
+  [ingest] mly_1632646560953438.jpg -> 0a8cbaae2561 at (12.92429, 77.62869), 2025-03-14T03:39:04+00:00
+  [ingest] mly_2020353421819163.jpg -> 017dfc975b4f at (12.92406, 77.62855), 2025-03-14T03:38:59+00:00
+  [ingest] mly_2026726047864336.jpg -> 0b0919928533 at (12.92476, 77.63288), 2025-03-14T03:39:45+00:00
+  [ingest] mly_4122332254711127.jpg -> 829636d1b9db at (12.92382, 77.62751), 2025-03-14T03:37:39+00:00
+  [ingest] mly_429233420247230.jpg -> 898c610f0b90 at (12.92471, 77.63257), 2025-03-14T03:39:42+00:00
+  [ingest] mly_625825960082619.jpg -> 3e99021bf86c at (12.92423, 77.62929), 2025-03-14T03:39:10+00:00
+  [ingest] mly_630730110116000.jpg -> c47a666ae9a4 at (12.92427, 77.62988), 2025-03-14T03:39:16+00:00
+  [ingest] mly_666220436092738.jpg -> cd77097637cb at (12.92457, 77.63164), 2025-03-14T03:39:33+00:00
+  [ingest] mly_668202439225157.jpg -> cb4e4bf4144b at (12.92395, 77.62804), 2025-03-14T03:37:45+00:00
+  [ingest] mly_669170139126730.jpg -> 456b3725318e at (12.92438, 77.63070), 2025-03-14T03:39:24+00:00
+  [ingest] mly_672222081926008.jpg -> 8f9ad60793b5 at (12.92422, 77.62901), 2025-03-14T03:39:06+00:00
+  [ingest] mly_985306483197308.jpg -> f4d0d1a8623d at (12.92445, 77.63101), 2025-03-14T03:39:27+00:00
+  [ingest] mly_995726319186831.jpg -> b6daa9dc56c6 at (12.92400, 77.62828), 2025-03-14T03:37:49+00:00
+  [detect] 92325d07a2d9: nothing
+  [detect] 1de37908c4a4: nothing
+  [detect] 6c3cdeca5fd5: nothing
+  [detect] 949bfff4809b: nothing
+  [detect] 62d9ff3e75ce: nothing
+  [detect] ec89c9169b13: nothing
+  [detect] cce0b1b21376: nothing
+  [detect] caaa4c301519: nothing
+  [detect] 220572e429dc: nothing
+  [detect] 0a8cbaae2561: nothing
+  [detect] 017dfc975b4f: nothing
+  [detect] 0b0919928533: nothing
+  [detect] 829636d1b9db: nothing
+  [detect] 898c610f0b90: nothing
+  [detect] 3e99021bf86c: nothing
+  [detect] c47a666ae9a4: nothing
+  [detect] cd77097637cb: nothing
+  [detect] cb4e4bf4144b: nothing
+  [detect] 456b3725318e: speed_breaker 0.31 (1 to review)
+  [detect] 8f9ad60793b5: nothing
+  [detect] f4d0d1a8623d: nothing
+  [detect] b6daa9dc56c6: nothing
+next: `review` to check the boxes, then `map` to update the roads

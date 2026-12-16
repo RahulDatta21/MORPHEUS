@@ -1,0 +1,354 @@
+{
+  "aq_model": "ML: monotone_random_forest (AQI) + monotone_random_forest (class)",
+  "weights": {
+    "alpha": 4.0,
+    "beta": 0.5,
+    "gamma": 2.0
+  },
+  "weights_source": "config defaults (no feedback yet)",
+  "when": "annual mean",
+  "routes": [
+    {
+      "pair": "majestic_to_hebbal",
+      "shortest": {
+        "dist_km": 8.702852101835191,
+        "pollution_km": 2.6480653898212547,
+        "grey_km": 7.841451985747915,
+        "over_km": 2.5350199707169883,
+        "mean_aqi": 80.4275582169534,
+        "max_aqi": 104.06405711421286,
+        "green_share": 0.22534216509942165,
+        "non_green_share": 0.053364506555640165,
+        "mean_green_cover": 0.09897905950919608,
+        "time_min": 14.11280508453842,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 8.740014045363845,
+        "pollution_km": 2.3241053167757655,
+        "grey_km": 7.285243732355939,
+        "over_km": 2.5214544809002852,
+        "mean_aqi": 76.59155128027044,
+        "max_aqi": 100.92748583767936,
+        "green_share": 0.31972018591746915,
+        "non_green_share": 0.08073604254637157,
+        "mean_green_cover": 0.16644942507610652,
+        "time_min": 13.518957319001553,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_majestic_to_hebbal.html"
+    },
+    {
+      "pair": "majestic_to_silk_board",
+      "shortest": {
+        "dist_km": 9.611054220206071,
+        "pollution_km": 3.5887498741735584,
+        "grey_km": 9.140242453959964,
+        "over_km": 3.345498465195929,
+        "mean_aqi": 87.33981509155,
+        "max_aqi": 104.1716278610023,
+        "green_share": 0.08257059938190701,
+        "non_green_share": 0.02467429379800909,
+        "mean_green_cover": 0.04898648529692859,
+        "time_min": 13.774606390370558,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 9.812828523566465,
+        "pollution_km": 3.477731415788655,
+        "grey_km": 9.309137644473227,
+        "over_km": 3.231823921780226,
+        "mean_aqi": 85.44066226609935,
+        "max_aqi": 104.1716278610023,
+        "green_share": 0.10702199802527511,
+        "non_green_share": 0.024166933618419047,
+        "mean_green_cover": 0.05132983602878374,
+        "time_min": 14.815895918032423,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_majestic_to_silk_board.html"
+    },
+    {
+      "pair": "hebbal_to_silk_board",
+      "shortest": {
+        "dist_km": 15.421267070869304,
+        "pollution_km": 5.0077666842684945,
+        "grey_km": 14.223813473107741,
+        "over_km": 4.520199233551369,
+        "mean_aqi": 82.47312079646255,
+        "max_aqi": 104.1716278610023,
+        "green_share": 0.1420206761762992,
+        "non_green_share": 0.015377852834539602,
+        "mean_green_cover": 0.07764949483454218,
+        "time_min": 24.02889094427688,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 16.450809503777904,
+        "pollution_km": 4.29037869375716,
+        "grey_km": 13.412340323026106,
+        "over_km": 4.742329430684129,
+        "mean_aqi": 76.08004604741109,
+        "max_aqi": 104.1716278610023,
+        "green_share": 0.3438068179409742,
+        "non_green_share": 0.014415459341590425,
+        "mean_green_cover": 0.18470028359723092,
+        "time_min": 25.325335788392074,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_hebbal_to_silk_board.html"
+    },
+    {
+      "pair": "indiranagar_to_koramangala",
+      "shortest": {
+        "dist_km": 6.0207912991714645,
+        "pollution_km": 1.742005526347323,
+        "grey_km": 5.337091683331671,
+        "over_km": 1.5730616962769404,
+        "mean_aqi": 78.93316575492402,
+        "max_aqi": 96.12441918696463,
+        "green_share": 0.16447610565883097,
+        "non_green_share": 0.0,
+        "mean_green_cover": 0.11355643832628437,
+        "time_min": 10.939725597456318,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 6.0207912991714645,
+        "pollution_km": 1.742005526347323,
+        "grey_km": 5.337091683331671,
+        "over_km": 1.5730616962769404,
+        "mean_aqi": 78.93316575492402,
+        "max_aqi": 96.12441918696463,
+        "green_share": 0.16447610565883097,
+        "non_green_share": 0.0,
+        "mean_green_cover": 0.11355643832628437,
+        "time_min": 10.939725597456318,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_indiranagar_to_koramangala.html"
+    },
+    {
+      "pair": "malleshwaram_to_jayanagar",
+      "shortest": {
+        "dist_km": 10.521986158510805,
+        "pollution_km": 4.405936117659135,
+        "grey_km": 10.240509887849974,
+        "over_km": 4.117541558779148,
+        "mean_aqi": 91.87361636182494,
+        "max_aqi": 102.36192902219415,
+        "green_share": 0.04929211561351721,
+        "non_green_share": 0.11445359219327174,
+        "mean_green_cover": 0.02675124890115496,
+        "time_min": 17.888473769214098,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 12.501435767923864,
+        "pollution_km": 3.354912034169361,
+        "grey_km": 10.439261315590716,
+        "over_km": 4.013783007992593,
+        "mean_aqi": 76.83621382735399,
+        "max_aqi": 101.36119273012702,
+        "green_share": 0.3708225923980067,
+        "non_green_share": 0.023113658663602144,
+        "mean_green_cover": 0.16495500921776254,
+        "time_min": 20.803083072973386,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_malleshwaram_to_jayanagar.html"
+    },
+    {
+      "pair": "yeshwanthpur_to_indiranagar",
+      "shortest": {
+        "dist_km": 14.941520270885954,
+        "pollution_km": 3.9298372693087544,
+        "grey_km": 13.093566886987254,
+        "over_km": 4.4532694791339145,
+        "mean_aqi": 76.30145526065492,
+        "max_aqi": 95.90027669220704,
+        "green_share": 0.24560000411612173,
+        "non_green_share": 0.0,
+        "mean_green_cover": 0.12367907350763344,
+        "time_min": 21.229217775731268,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 15.275887375197968,
+        "pollution_km": 3.577517807942781,
+        "grey_km": 12.862531504916298,
+        "over_km": 4.407031523181309,
+        "mean_aqi": 73.41937800452276,
+        "max_aqi": 95.90027669220704,
+        "green_share": 0.34170162986566266,
+        "non_green_share": 0.0,
+        "mean_green_cover": 0.1579846598109914,
+        "time_min": 22.28930012053302,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_yeshwanthpur_to_indiranagar.html"
+    },
+    {
+      "pair": "banashankari_to_shivajinagar",
+      "shortest": {
+        "dist_km": 10.84810333604511,
+        "pollution_km": 3.791951634683457,
+        "grey_km": 10.073882135571987,
+        "over_km": 3.4783638878410987,
+        "mean_aqi": 84.95497339229706,
+        "max_aqi": 102.30919728546611,
+        "green_share": 0.15953036595842163,
+        "non_green_share": 0.04594478776123541,
+        "mean_green_cover": 0.07136926857071958,
+        "time_min": 17.691637980723137,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 11.191105851691344,
+        "pollution_km": 3.5955252756137135,
+        "grey_km": 10.218210694098044,
+        "over_km": 3.623421920912896,
+        "mean_aqi": 82.12841807827519,
+        "max_aqi": 102.30919728546611,
+        "green_share": 0.20364178590709361,
+        "non_green_share": 0.015321304852559175,
+        "mean_green_cover": 0.08693467566891638,
+        "time_min": 18.548992471860817,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_banashankari_to_shivajinagar.html"
+    },
+    {
+      "pair": "rajajinagar_to_domlur",
+      "shortest": {
+        "dist_km": 11.805825340316405,
+        "pollution_km": 3.5282610620687054,
+        "grey_km": 10.379194975381994,
+        "over_km": 3.8236153656542355,
+        "mean_aqi": 79.8857636832881,
+        "max_aqi": 104.06405711421286,
+        "green_share": 0.2111677841615259,
+        "non_green_share": 0.10928683116586053,
+        "mean_green_cover": 0.12084122234660939,
+        "time_min": 20.489418963620746,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 12.557996299283243,
+        "pollution_km": 3.401973495468491,
+        "grey_km": 11.232140718180323,
+        "over_km": 3.2228244915924606,
+        "mean_aqi": 77.09009792957704,
+        "max_aqi": 93.53496238841969,
+        "green_share": 0.23381003102893003,
+        "non_green_share": 0.0,
+        "mean_green_cover": 0.10557859307368889,
+        "time_min": 21.027834316232834,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_rajajinagar_to_domlur.html"
+    },
+    {
+      "pair": "frazer_town_to_btm_layout",
+      "shortest": {
+        "dist_km": 10.420151616363677,
+        "pollution_km": 3.6061822529120926,
+        "grey_km": 9.866358598847476,
+        "over_km": 3.0254754751167448,
+        "mean_aqi": 84.60777141907407,
+        "max_aqi": 95.89639120970315,
+        "green_share": 0.11196128094715449,
+        "non_green_share": 0.0,
+        "mean_green_cover": 0.053146349295583394,
+        "time_min": 17.022850030047806,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "greenest": {
+        "dist_km": 10.957490542041072,
+        "pollution_km": 3.2129720169906215,
+        "grey_km": 9.895867420320954,
+        "over_km": 3.0500345665080157,
+        "mean_aqi": 79.3221518619001,
+        "max_aqi": 94.90421698076129,
+        "green_share": 0.18855815816276372,
+        "non_green_share": 0.0,
+        "mean_green_cover": 0.09688560694138348,
+        "time_min": 19.533528222962463,
+        "weights": {
+          "alpha": 4.0,
+          "beta": 0.5,
+          "gamma": 2.0
+        }
+      },
+      "map": "results\\greenest_frazer_town_to_btm_layout.html"
+    }
+  ]
+}

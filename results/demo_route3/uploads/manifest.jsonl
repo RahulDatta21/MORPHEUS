@@ -1,0 +1,11 @@
+{"id": "dc78f4d2c607", "file": "results\\demo_route3\\uploads\\images\\dc78f4d2c607.jpg", "lat": 12.955732699999999, "lon": 77.58178885000001, "ts": "2026-12-14T13:45:00+00:00", "user": "demo", "source": "cv_upload", "status": "new", "original_name": "rdd2022_india__India_001381.jpg"}
+{"id": "6d45fe9167e3", "file": "results\\demo_route3\\uploads\\images\\6d45fe9167e3.jpg", "lat": 12.94461535, "lon": 77.59703640000001, "ts": "2026-12-14T13:45:00+00:00", "user": "demo", "source": "cv_upload", "status": "new", "original_name": "rdd2022_india__India_006433.jpg"}
+{"id": "da188b6dc2a6", "file": "results\\demo_route3\\uploads\\images\\da188b6dc2a6.jpg", "lat": 12.950234, "lon": 77.59270475, "ts": "2026-12-14T13:45:00+00:00", "user": "demo", "source": "cv_upload", "status": "new", "original_name": "rdd2022_india__India_008652.jpg"}
+{"id": "be0e434a1bb8", "file": "results\\demo_route3\\uploads\\images\\be0e434a1bb8.jpg", "lat": 12.9557653, "lon": 77.58497940000001, "ts": "2026-12-14T13:45:00+00:00", "user": "demo", "source": "cv_upload", "status": "new", "original_name": "rdd2022_india__India_009856.jpg"}
+{"id": "dc78f4d2c607", "status": "detected"}
+{"id": "6d45fe9167e3", "status": "review"}
+{"id": "da188b6dc2a6", "status": "review"}
+{"id": "be0e434a1bb8", "status": "review"}
+{"id": "6d45fe9167e3", "status": "reviewed", "reviewed": true, "reviewer": "simulated_reviewer", "trainable": false, "missed": "pothole"}
+{"id": "da188b6dc2a6", "status": "reviewed", "reviewed": true, "reviewer": "simulated_reviewer", "trainable": false, "missed": "pothole"}
+{"id": "be0e434a1bb8", "status": "reviewed", "reviewed": true, "reviewer": "simulated_reviewer", "trainable": false, "missed": "pothole"}

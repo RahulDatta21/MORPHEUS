@@ -1,0 +1,287 @@
+Bengaluru Urban graph: 260,190 junctions, 640,854 roads, hazard layer applied (49 s)
+air quality on 572,410 roads (ML: monotone_random_forest (AQI) + monotone_random_forest (class); weights {'alpha': 4.0, 'beta': 0.5, 'gamma': 2.0}, config defaults (no feedback yet)) (90 s)
+ready in 91 s. NSGA-II: population 40, 30 generations, crossover 0.9, mutation 0.4, max detour 1.5x, preference {'dist_km': 1.0, 'time_min': 1.0, 'air_km': 1.0, 'risk_km': 1.0}
+
+=== Majestic -> Silk Board ===   (snapped 162 m / 6 m)
+  8 seed routes from Routes 1-3 (1.3 s); corridor 34,597 junctions; air data yes, hazard data yes
+  gen   1:  15 routes on the Pareto front, hypervolume 0.990, 51 routes evaluated
+  gen  10:  36 routes on the Pareto front, hypervolume 0.991, 165 routes evaluated
+  gen  20:  41 routes on the Pareto front, hypervolume 0.991, 262 routes evaluated
+  gen  30:  48 routes on the Pareto front, hypervolume 0.991, 363 routes evaluated
+  NSGA-II: 48 Pareto-optimal routes from 363 evaluated in 10.7 s; hypervolume 0.983 (Routes 1-3) -> 0.991
+  Recommended                          9.85 km   13.2 min  air  25.44  risk  0.00  | mean AQI  85.7  green   9%  potholes 0.0  breakers 0.0
+  Shortest                             9.61 km   13.2 min  air  25.62  risk  0.04  | mean AQI  87.3  green   8%  potholes 0.0  breakers 0.9
+  Safest                               9.61 km   12.7 min  air  25.91  risk  0.00  | mean AQI  87.5  green  15%  potholes 0.0  breakers 0.0
+  Fastest                              9.74 km   12.3 min  air  25.88  risk  0.00  | mean AQI  86.7  green  17%  potholes 0.0  breakers 0.0
+  Cleanest air                        10.64 km   16.2 min  air  25.01  risk  0.22  | mean AQI  81.6  green  20%  potholes 0.0  breakers 5.6
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #15)
+    Route 2: greenest (balanced)   on the front (front #22)
+    Route 2: greenest (low)        on the front (front #0)
+    Route 2: greenest (strong)     on the front (front #47)
+    Route 3: safest (normal)       on the front (front #1)
+    Route 3: safest (strong)       on the front (front #1)
+    Route 3: safest (maximum)      on the front (front #1)
+  map       results\optimal_majestic_to_silk_board.html
+  figure    figures\optimal_majestic_to_silk_board_pareto.png
+
+=== Hebbal -> Silk Board ===   (snapped 5 m / 6 m)
+  8 seed routes from Routes 1-3 (2.6 s); corridor 74,426 junctions; air data yes, hazard data yes
+  gen   1:  27 routes on the Pareto front, hypervolume 0.777, 55 routes evaluated
+  gen  10:  60 routes on the Pareto front, hypervolume 0.806, 179 routes evaluated
+  gen  20:  86 routes on the Pareto front, hypervolume 0.811, 313 routes evaluated
+  gen  30: 102 routes on the Pareto front, hypervolume 0.817, 443 routes evaluated
+  NSGA-II: 102 Pareto-optimal routes from 443 evaluated in 23.0 s; hypervolume 0.527 (Routes 1-3) -> 0.817
+  Recommended                         15.70 km   22.3 min  air  35.69  risk  0.07  | mean AQI  80.9  green  19%  potholes 0.0  breakers 1.8
+  Shortest                            15.42 km   23.2 min  air  36.18  risk  0.11  | mean AQI  82.5  green  14%  potholes 0.0  breakers 2.7
+  Safest                              16.45 km   25.2 min  air  37.68  risk  0.00  | mean AQI  81.4  green  19%  potholes 0.0  breakers 0.0
+  Cleanest air                        16.74 km   25.3 min  air  33.26  risk  0.26  | mean AQI  75.2  green  37%  potholes 0.0  breakers 6.4
+  Fastest                             17.47 km   20.9 min  air  40.02  risk  0.08  | mean AQI  80.3  green  26%  potholes 0.0  breakers 1.9
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #81)
+    Route 2: greenest (balanced)   on the front (front #19)
+    Route 2: greenest (low)        on the front (front #19)
+    Route 2: greenest (strong)     on the front (front #48)
+    Route 3: safest (normal)       on the front (front #0)
+    Route 3: safest (strong)       on the front (front #0)
+    Route 3: safest (maximum)      on the front (front #0)
+  map       results\optimal_hebbal_to_silk_board.html
+  figure    figures\optimal_hebbal_to_silk_board_pareto.png
+
+=== Majestic -> Hebbal ===   (snapped 162 m / 5 m)
+  8 seed routes from Routes 1-3 (1.1 s); corridor 27,426 junctions; air data yes, hazard data yes
+  gen   1:   7 routes on the Pareto front, hypervolume 0.966, 58 routes evaluated
+  gen  10:  13 routes on the Pareto front, hypervolume 0.968, 163 routes evaluated
+  gen  20:  13 routes on the Pareto front, hypervolume 0.968, 260 routes evaluated
+  gen  30:  15 routes on the Pareto front, hypervolume 0.968, 359 routes evaluated
+  NSGA-II: 15 Pareto-optimal routes from 359 evaluated in 9.2 s; hypervolume 0.962 (Routes 1-3) -> 0.968
+  Recommended                          8.72 km   12.6 min  air  19.47  risk  0.00  | mean AQI  79.9  green  25%  potholes 0.0  breakers 0.0
+  Shortest + Safest                    8.70 km   13.4 min  air  19.58  risk  0.00  | mean AQI  80.4  green  23%  potholes 0.0  breakers 0.0
+  Cleanest air                         8.74 km   12.6 min  air  17.98  risk  0.04  | mean AQI  76.6  green  32%  potholes 0.0  breakers 0.9
+  Fastest                              8.82 km   12.0 min  air  20.06  risk  0.00  | mean AQI  80.8  green  22%  potholes 0.0  breakers 0.0
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #10)
+    Route 2: greenest (balanced)   on the front (front #5)
+    Route 2: greenest (low)        on the front (front #5)
+    Route 2: greenest (strong)     on the front (front #5)
+    Route 3: safest (normal)       on the front (front #0)
+    Route 3: safest (strong)       on the front (front #0)
+    Route 3: safest (maximum)      on the front (front #0)
+  map       results\optimal_majestic_to_hebbal.html
+  figure    figures\optimal_majestic_to_hebbal_pareto.png
+
+=== Indiranagar -> Koramangala ===   (snapped 3 m / 1 m)
+  8 seed routes from Routes 1-3 (0.8 s); corridor 9,894 junctions; air data yes, hazard data yes
+  gen   1:  17 routes on the Pareto front, hypervolume 0.407, 49 routes evaluated
+  gen  10:  28 routes on the Pareto front, hypervolume 0.411, 125 routes evaluated
+  gen  20:  39 routes on the Pareto front, hypervolume 0.412, 216 routes evaluated
+  gen  30:  51 routes on the Pareto front, hypervolume 0.413, 296 routes evaluated
+  NSGA-II: 51 Pareto-optimal routes from 296 evaluated in 7.9 s; hypervolume 0.166 (Routes 1-3) -> 0.413
+  Recommended                          6.42 km   11.8 min  air  13.11  risk  0.48  | mean AQI  77.5  green  18%  potholes 0.0  breakers 2.7
+  Shortest + Fastest + Cleanest air    6.02 km   10.3 min  air  12.78  risk  0.64  | mean AQI  78.9  green  16%  potholes 0.0  breakers 2.7
+  Safest                               8.12 km   14.1 min  air  16.43  risk  0.00  | mean AQI  75.9  green  19%  potholes 0.0  breakers 0.0
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #0)
+    Route 2: greenest (balanced)   on the front (front #0)
+    Route 2: greenest (low)        on the front (front #0)
+    Route 2: greenest (strong)     on the front (front #0)
+    Route 3: safest (normal)       on the front (front #0)
+    Route 3: safest (strong)       on the front (front #0)
+    Route 3: safest (maximum)      on the front (front #0)
+  map       results\optimal_indiranagar_to_koramangala.html
+  figure    figures\optimal_indiranagar_to_koramangala_pareto.png
+
+=== Malleshwaram -> Jayanagar ===   (snapped 19 m / 11 m)
+  8 seed routes from Routes 1-3 (1.7 s); corridor 39,902 junctions; air data yes, hazard data yes
+  gen   1:  34 routes on the Pareto front, hypervolume 0.721, 68 routes evaluated
+  gen  10:  82 routes on the Pareto front, hypervolume 0.736, 236 routes evaluated
+  gen  20: 130 routes on the Pareto front, hypervolume 0.739, 405 routes evaluated
+  gen  30: 173 routes on the Pareto front, hypervolume 0.743, 576 routes evaluated
+  NSGA-II: 173 Pareto-optimal routes from 576 evaluated in 16.4 s; hypervolume 0.578 (Routes 1-3) -> 0.743
+  Recommended                         10.67 km   17.1 min  air  29.29  risk  0.04  | mean AQI  87.9  green  17%  potholes 0.0  breakers 0.9
+  Shortest                            10.52 km   16.8 min  air  30.98  risk  0.04  | mean AQI  91.9  green   5%  potholes 0.0  breakers 0.9
+  Safest                              10.61 km   17.1 min  air  31.32  risk  0.00  | mean AQI  92.1  green   5%  potholes 0.0  breakers 0.0
+  Fastest                             10.98 km   15.7 min  air  31.33  risk  0.07  | mean AQI  90.1  green  13%  potholes 0.0  breakers 1.8
+  Cleanest air                        14.20 km   22.7 min  air  26.04  risk  0.18  | mean AQI  72.0  green  54%  potholes 0.0  breakers 4.6
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #68)
+    Route 2: greenest (balanced)   on the front (front #99)
+    Route 2: greenest (low)        on the front (front #20)
+    Route 2: greenest (strong)     on the front (front #168)
+    Route 3: safest (normal)       on the front (front #0)
+    Route 3: safest (strong)       on the front (front #0)
+    Route 3: safest (maximum)      on the front (front #0)
+  map       results\optimal_malleshwaram_to_jayanagar.html
+  figure    figures\optimal_malleshwaram_to_jayanagar_pareto.png
+
+=== Yeshwanthpur -> Indiranagar ===   (snapped 19 m / 3 m)
+  8 seed routes from Routes 1-3 (2.5 s); corridor 62,984 junctions; air data yes, hazard data yes
+  gen   1:  31 routes on the Pareto front, hypervolume 0.855, 59 routes evaluated
+  gen  10:  87 routes on the Pareto front, hypervolume 0.865, 208 routes evaluated
+  gen  20: 133 routes on the Pareto front, hypervolume 0.868, 373 routes evaluated
+  gen  30: 163 routes on the Pareto front, hypervolume 0.869, 523 routes evaluated
+  NSGA-II: 163 Pareto-optimal routes from 523 evaluated in 19.8 s; hypervolume 0.429 (Routes 1-3) -> 0.869
+  Recommended                         15.60 km   22.1 min  air  30.17  risk  0.11  | mean AQI  73.4  green  35%  potholes 0.0  breakers 2.7
+  Shortest                            14.94 km   20.0 min  air  31.17  risk  0.35  | mean AQI  76.3  green  25%  potholes 0.0  breakers 6.3
+  Fastest                             14.98 km   19.8 min  air  31.24  risk  0.35  | mean AQI  76.3  green  25%  potholes 0.0  breakers 6.3
+  Cleanest air                        15.28 km   21.3 min  air  29.56  risk  0.20  | mean AQI  73.4  green  34%  potholes 0.0  breakers 2.7
+  Safest                              15.76 km   24.2 min  air  33.21  risk  0.00  | mean AQI  76.9  green  24%  potholes 0.0  breakers 0.0
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #5)
+    Route 2: greenest (balanced)   on the front (front #25)
+    Route 2: greenest (low)        on the front (front #21)
+    Route 2: greenest (strong)     on the front (front #25)
+    Route 3: safest (normal)       on the front (front #0)
+    Route 3: safest (strong)       on the front (front #9)
+    Route 3: safest (maximum)      on the front (front #9)
+  map       results\optimal_yeshwanthpur_to_indiranagar.html
+  figure    figures\optimal_yeshwanthpur_to_indiranagar_pareto.png
+
+=== Banashankari -> Shivajinagar ===   (snapped 23 m / 8 m)
+  8 seed routes from Routes 1-3 (1.9 s); corridor 42,859 junctions; air data yes, hazard data yes
+  gen   1:  22 routes on the Pareto front, hypervolume 0.893, 57 routes evaluated
+  gen  10:  59 routes on the Pareto front, hypervolume 0.899, 188 routes evaluated
+  gen  20:  93 routes on the Pareto front, hypervolume 0.901, 347 routes evaluated
+  gen  30: 118 routes on the Pareto front, hypervolume 0.901, 488 routes evaluated
+  NSGA-II: 118 Pareto-optimal routes from 488 evaluated in 18.7 s; hypervolume 0.821 (Routes 1-3) -> 0.901
+  Recommended                         11.07 km   16.4 min  air  27.26  risk  0.04  | mean AQI  83.5  green  19%  potholes 0.0  breakers 1.0
+  Shortest                            10.85 km   16.6 min  air  27.16  risk  0.08  | mean AQI  85.0  green  16%  potholes 0.0  breakers 1.9
+  Fastest                             11.18 km   15.6 min  air  28.36  risk  0.08  | mean AQI  85.2  green  15%  potholes 0.0  breakers 1.9
+  Cleanest air                        11.19 km   17.4 min  air  26.74  risk  0.04  | mean AQI  82.1  green  20%  potholes 0.0  breakers 1.0
+  Safest                              12.03 km   21.1 min  air  32.84  risk  0.00  | mean AQI  89.3  green   7%  potholes 0.0  breakers 0.0
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #19)
+    Route 2: greenest (balanced)   on the front (front #23)
+    Route 2: greenest (low)        on the front (front #2)
+    Route 2: greenest (strong)     dominated (front #22)
+    Route 3: safest (normal)       on the front (front #0)
+    Route 3: safest (strong)       on the front (front #0)
+    Route 3: safest (maximum)      on the front (front #0)
+  map       results\optimal_banashankari_to_shivajinagar.html
+  figure    figures\optimal_banashankari_to_shivajinagar_pareto.png
+
+=== Rajajinagar -> Domlur ===   (snapped 49 m / 3 m)
+  8 seed routes from Routes 1-3 (1.9 s); corridor 44,505 junctions; air data yes, hazard data yes
+  gen   1:  24 routes on the Pareto front, hypervolume 0.871, 56 routes evaluated
+  gen  10:  79 routes on the Pareto front, hypervolume 0.876, 214 routes evaluated
+  gen  20: 128 routes on the Pareto front, hypervolume 0.878, 376 routes evaluated
+  gen  30: 142 routes on the Pareto front, hypervolume 0.878, 498 routes evaluated
+  NSGA-II: 142 Pareto-optimal routes from 498 evaluated in 17.5 s; hypervolume 0.734 (Routes 1-3) -> 0.878
+  Recommended                         12.09 km   17.6 min  air  28.56  risk  0.08  | mean AQI  81.2  green  23%  potholes 0.0  breakers 1.9
+  Shortest                            11.81 km   19.5 min  air  26.95  risk  0.26  | mean AQI  79.9  green  21%  potholes 0.0  breakers 6.4
+  Fastest                             12.32 km   16.5 min  air  29.47  risk  0.18  | mean AQI  81.7  green  22%  potholes 0.0  breakers 4.6
+  Safest                              12.40 km   21.4 min  air  28.13  risk  0.00  | mean AQI  80.0  green  25%  potholes 0.0  breakers 0.0
+  Cleanest air                        12.56 km   20.3 min  air  25.67  risk  0.00  | mean AQI  77.1  green  23%  potholes 0.0  breakers 0.0
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #75)
+    Route 2: greenest (balanced)   on the front (front #120)
+    Route 2: greenest (low)        on the front (front #4)
+    Route 2: greenest (strong)     on the front (front #120)
+    Route 3: safest (normal)       on the front (front #3)
+    Route 3: safest (strong)       on the front (front #3)
+    Route 3: safest (maximum)      on the front (front #3)
+  map       results\optimal_rajajinagar_to_domlur.html
+  figure    figures\optimal_rajajinagar_to_domlur_pareto.png
+
+=== Frazer Town -> BTM Layout ===   (snapped 4 m / 4 m)
+  8 seed routes from Routes 1-3 (1.5 s); corridor 34,570 junctions; air data yes, hazard data yes
+  gen   1:  22 routes on the Pareto front, hypervolume 0.868, 60 routes evaluated
+  gen  10:  47 routes on the Pareto front, hypervolume 0.870, 188 routes evaluated
+  gen  20:  64 routes on the Pareto front, hypervolume 0.872, 318 routes evaluated
+  gen  30:  74 routes on the Pareto front, hypervolume 0.872, 409 routes evaluated
+  NSGA-II: 74 Pareto-optimal routes from 409 evaluated in 12.9 s; hypervolume 0.617 (Routes 1-3) -> 0.872
+  Recommended                         10.64 km   17.0 min  air  24.77  risk  0.04  | mean AQI  82.2  green  15%  potholes 0.0  breakers 0.9
+  Shortest                            10.42 km   16.6 min  air  25.41  risk  0.07  | mean AQI  84.6  green  11%  potholes 0.0  breakers 1.8
+  Fastest                             10.90 km   16.2 min  air  25.49  risk  0.07  | mean AQI  82.2  green  12%  potholes 0.0  breakers 1.8
+  Safest                              10.92 km   18.2 min  air  26.23  risk  0.00  | mean AQI  83.7  green  13%  potholes 0.0  breakers 0.0
+  Cleanest air                        10.97 km   19.1 min  air  23.89  risk  0.04  | mean AQI  79.2  green  19%  potholes 0.0  breakers 0.9
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #26)
+    Route 2: greenest (balanced)   on the front (front #37)
+    Route 2: greenest (low)        on the front (front #18)
+    Route 2: greenest (strong)     on the front (front #41)
+    Route 3: safest (normal)       on the front (front #0)
+    Route 3: safest (strong)       on the front (front #0)
+    Route 3: safest (maximum)      on the front (front #0)
+  map       results\optimal_frazer_town_to_btm_layout.html
+  figure    figures\optimal_frazer_town_to_btm_layout_pareto.png
+
+=== Uttarahalli (north-east) -> Uttarahalli (south-west) ===   (snapped 69 m / 74 m)
+  8 seed routes from Routes 1-3 (0.6 s); corridor 2,801 junctions; air data yes, hazard data yes
+  gen   1:  11 routes on the Pareto front, hypervolume 0.582, 32 routes evaluated
+  gen  10:  12 routes on the Pareto front, hypervolume 0.585, 71 routes evaluated
+  gen  20:  12 routes on the Pareto front, hypervolume 0.585, 117 routes evaluated
+  gen  30:  12 routes on the Pareto front, hypervolume 0.585, 157 routes evaluated
+  NSGA-II: 12 Pareto-optimal routes from 157 evaluated in 2.2 s; hypervolume 0.516 (Routes 1-3) -> 0.585
+  Recommended (also cleanest air)      2.48 km    3.5 min  air   3.73  risk  0.50  | mean AQI  65.6  green  33%  potholes 0.4  breakers 2.7
+  Shortest + Fastest                   2.38 km    2.6 min  air   4.86  risk  0.92  | mean AQI  77.1  green  15%  potholes 0.8  breakers 1.8
+  Safest                               2.58 km    4.3 min  air   4.07  risk  0.00  | mean AQI  67.4  green  27%  potholes 0.0  breakers 0.0
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #0)
+    Route 2: greenest (balanced)   on the front (front #2)
+    Route 2: greenest (low)        on the front (front #2)
+    Route 2: greenest (strong)     on the front (front #2)
+    Route 3: safest (normal)       on the front (front #6)
+    Route 3: safest (strong)       on the front (front #6)
+    Route 3: safest (maximum)      on the front (front #6)
+  map       results\optimal_uttarahalli_potholes.html
+  figure    figures\optimal_uttarahalli_potholes_pareto.png
+
+=== Mahadevapura (north) -> Mahadevapura (south) ===   (snapped 68 m / 225 m)
+  8 seed routes from Routes 1-3 (0.6 s); corridor 3,893 junctions; air data yes, hazard data yes
+  gen   1:   8 routes on the Pareto front, hypervolume 0.526, 27 routes evaluated
+  gen  10:  14 routes on the Pareto front, hypervolume 0.527, 91 routes evaluated
+  gen  20:  24 routes on the Pareto front, hypervolume 0.527, 136 routes evaluated
+  gen  30:  23 routes on the Pareto front, hypervolume 0.527, 170 routes evaluated
+  NSGA-II: 23 Pareto-optimal routes from 170 evaluated in 3.6 s; hypervolume 0.512 (Routes 1-3) -> 0.527
+  Recommended                          3.01 km    4.9 min  air   6.10  risk  0.09  | mean AQI  78.3  green  27%  potholes 0.0  breakers 1.8
+  Shortest + Cleanest air              3.01 km    5.0 min  air   5.18  risk  0.95  | mean AQI  72.0  green  45%  potholes 0.9  breakers 1.8
+  Safest                               3.01 km    4.9 min  air   6.12  risk  0.05  | mean AQI  78.4  green  27%  potholes 0.0  breakers 0.9
+  Fastest                              3.07 km    4.8 min  air   6.30  risk  0.05  | mean AQI  78.5  green  17%  potholes 0.0  breakers 0.9
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #9)
+    Route 2: greenest (balanced)   on the front (front #0)
+    Route 2: greenest (low)        on the front (front #0)
+    Route 2: greenest (strong)     on the front (front #0)
+    Route 3: safest (normal)       on the front (front #2)
+    Route 3: safest (strong)       on the front (front #2)
+    Route 3: safest (maximum)      on the front (front #2)
+  map       results\optimal_mahadevapura_pothole.html
+  figure    figures\optimal_mahadevapura_pothole_pareto.png
+
+=== Banashankari 3rd Stage (south) -> Banashankari 3rd Stage (north) ===   (snapped 91 m / 20 m)
+  8 seed routes from Routes 1-3 (0.5 s); corridor 5,237 junctions; air data yes, hazard data yes
+  gen   1:   6 routes on the Pareto front, hypervolume 0.835, 48 routes evaluated
+  gen  10:  12 routes on the Pareto front, hypervolume 0.835, 145 routes evaluated
+  gen  20:  14 routes on the Pareto front, hypervolume 0.835, 221 routes evaluated
+  gen  30:  15 routes on the Pareto front, hypervolume 0.835, 271 routes evaluated
+  NSGA-II: 15 Pareto-optimal routes from 271 evaluated in 3.1 s; hypervolume 0.779 (Routes 1-3) -> 0.835
+  Recommended                          3.25 km    5.3 min  air   6.23  risk  0.02  | mean AQI  72.3  green  39%  potholes 0.0  breakers 0.0
+  Shortest                             3.18 km    4.7 min  air   7.01  risk  0.83  | mean AQI  76.9  green  16%  potholes 0.8  breakers 0.9
+  Fastest                              3.19 km    4.7 min  air   7.07  risk  0.83  | mean AQI  77.2  green  16%  potholes 0.8  breakers 0.9
+  Cleanest air                         3.20 km    5.5 min  air   6.10  risk  0.02  | mean AQI  72.2  green  39%  potholes 0.0  breakers 0.0
+  Safest                               3.76 km    6.1 min  air   7.16  risk  0.00  | mean AQI  72.2  green  52%  potholes 0.0  breakers 0.0
+  Routes 1-3 on the front:
+    Route 1: shortest              on the front (front #0)
+    fastest                        on the front (front #1)
+    Route 2: greenest (balanced)   on the front (front #3)
+    Route 2: greenest (low)        on the front (front #3)
+    Route 2: greenest (strong)     on the front (front #3)
+    Route 3: safest (normal)       on the front (front #3)
+    Route 3: safest (strong)       on the front (front #3)
+    Route 3: safest (maximum)      on the front (front #3)
+  map       results\optimal_banashankari_3rd_stage_potholes.html
+  figure    figures\optimal_banashankari_3rd_stage_potholes_pareto.png
+
+summary saved -> results\optimal_routes.json

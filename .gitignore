@@ -1,0 +1,27 @@
+# secrets: never commit (Mapillary token)
+.secrets/
+
+# environment / caches
+.venv/
+__pycache__/
+.pytest_cache/
+cache/
+
+# large or rebuildable data (scripts/ rebuild it; see README)
+data/
+runs/
+yolo11n.pt
+yolo11s.pt
+
+# review sheets (thousands of crops of Mapillary photos, CC BY-SA)
+results/adjudicate_*.jpg
+results/clear_sheet_*.jpg
+results/clear2_sheet_*.jpg
+results/edk_*.jpg
+results/review14*.jpg
+results/v5_rescan.jpg
+results/zone_check.jpg
+results/ego_mask_proto.jpg
+
+# local tool settings
+.claude/settings.local.json

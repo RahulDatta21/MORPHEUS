@@ -1,0 +1,202 @@
+# Configuration for the Bengaluru shortest-path route planner (milestone 1).
+# Nothing in src/ or scripts/ is hard-coded; edit values here.
+
+study_area:
+  center_lat: 12.9716      # MG Road / city-centre area
+  center_lon: 77.5946
+  radius_m: 8000           # half-side of the bounding box OSMnx downloads (reduce if slow)
+
+network_type: drive        # OSMnx network type (drivable public roads)
+random_seed: 42
+
+paths:
+  raw_graph: data/raw/bengaluru_drive_raw.graphml
+  processed_graph: data/processed/bengaluru_drive_processed.graphml
+  graph_meta: data/processed/graph_meta.json
+  osmnx_cache: data/raw/osmnx_cache
+  results_dir: results
+  figures_dir: figures
+
+# --------------------------------------------------------------------------- green route
+# KSPCB continuous ambient air-quality stations. Coordinates: CPCB "List of CAAQM Stations -
+# All India" where the station appears there; otherwise as noted. `match` tells how sure we
+# are that the KSPCB report name and the coordinate are the same site.
+aq_stations:
+  city_railway_station_majestic:    {name: "City Railway Station, Majestic",    lat: 12.9757, lon: 77.5661, source: cpcb_list, match: exact}
+  nisarga_bhavan_saneguruvanahalli: {name: "Nisarga Bhavan, Saneguruvanahalli", lat: 12.9903, lon: 77.5431, source: cpcb_list, match: exact}
+  veterinary_college_hebbal:        {name: "Veterinary College, Hebbal",       lat: 13.0292, lon: 77.5859, source: cpcb_list, match: exact}
+  shalini_ground_jayanagar:         {name: "Shalini Ground, Jayanagar",        lat: 12.9210, lon: 77.5849, source: cpcb_list (Jayanagar 5th Block), match: exact}
+  kavika_mysore_road:               {name: "KAVIKA, Mysore Road",              lat: 12.9519, lon: 77.5398, source: cpcb_list (Bapuji Nagar), match: inferred}
+  nimhans:                          {name: "NIMHANS",                          lat: 12.9385, lon: 77.5901, source: cpcb_list (Hombegowda Nagar), match: inferred}
+  hsr_layout_silkboard:             {name: "HSR Layout, near Silk Board",      lat: 12.9173, lon: 77.6228, source: cpcb_list (Silk Board), match: exact}
+  rvce_kengeri:                     {name: "R.V. College of Engineering, Kengeri", lat: 12.9237, lon: 77.4987, source: landmark (RVCE campus), match: approximate}
+  jigani_industrial_area:           {name: "Jigani Industrial Area, Anekal",   lat: 12.7816, lon: 77.6299, source: smartoneblr feed, match: exact}
+  rto_kasturinagar:                 {name: "RTO Office, Kasturinagar",         lat: 13.0039, lon: 77.6642, source: smartoneblr feed, match: exact}
+  nttf_peenya:                      {name: "NTTF, Peenya Industrial Area",     lat: 13.0285, lon: 77.5197, source: smartoneblr feed (Peenya), match: inferred}
+
+green:
+  station_csv: data/processed/bengaluru_caaqms_daily.csv
+  # OSM land use is downloaded for this box (covers all of Bengaluru, the graph and every station).
+  feature_bbox: {south: 12.76, north: 13.16, west: 77.44, east: 77.80}   # all of Bengaluru (GBA area) + margin
+  grid_m: 50                      # raster cell size for land-use features
+  buffers_m: [250, 1000]          # neighbourhood radii for the pollution model features
+  local_green_buffer_m: 100       # "greener driveway": green cover within this distance of a road
+  pollutants: [pm10, pm25, no2]   # modelled pollutants (PM10 dominates AQI on 89% of days)
+  ridge_lambda: 1.0
+  idw_power: 2.0
+  min_rmse_gain: 0.02             # a spatial method must beat the city level by >=2% RMSE (LOSO)
+  # Edge cost = length * (1 + alpha * pollution + beta * (1 - green) + gamma * P(AQI over threshold))
+  # pollution = max(0, predicted AQI - clean_aqi) / 100: only the part of the AQI above the CPCB
+  # "Good" band (0-50) costs extra. Charging the full AQI (clean_aqi 0) barely separated roads,
+  # because almost every road is AQI 60-95: on the 9 named trips the greenest route lowered mean
+  # AQI by only 1.5. With clean_aqi 50, alpha 4, gamma 2 it lowers it by 4.6 for +5% distance
+  # on average (sweep 2026-12-14). Defaults until learned from user feedback.
+  weights: {alpha: 4.0, beta: 0.5, gamma: 2.0}
+  clean_aqi: 50
+  # Pollution-avoidance strength offered in the web app (web/server.py). "balanced" is the
+  # default above (weights + clean_aqi). Effect on the 9 named trips: README, Green route.
+  strength_presets:
+    low:      {alpha: 1.5, beta: 0.5, gamma: 1.0, clean_aqi: 50}
+    balanced: {alpha: 4.0, beta: 0.5, gamma: 2.0, clean_aqi: 50}
+    strong:   {alpha: 8.0, beta: 0.5, gamma: 3.0, clean_aqi: 60}
+  aqi_threshold: 100              # CPCB: <=100 Satisfactory, >100 Moderate or worse
+  green_cover_threshold: 0.20     # edge counts as a "green driveway" at >=20% green within 100 m
+  model_out: data/processed/green_model.json
+  edges_out: data/processed/green_edges.csv.gz
+  edges_city_out: data/processed/green_edges_city.csv.gz   # same model, whole Bengaluru Urban graph (scripts/build_city_green_edges.py)
+  feedback_dir: data/feedback
+  learned_weights: data/processed/green_weights.json
+
+# --------------------------------------------------------------------------- safest route (Route 3)
+# Whole Bengaluru Urban district (city + towns: Anekal, Attibele, Jigani, Yelahanka, ...),
+# in its own graph so routes 1-2 keep their central graph.
+safety:
+  place: "Bengaluru Urban, Karnataka, India"
+  raw_graph: data/raw/bengaluru_urban_drive_raw.graphml
+  graph: data/processed/bengaluru_urban_drive.graphml
+  graph_meta: data/processed/bengaluru_urban_meta.json
+  hazards_dir: data/hazards               # observations (jsonl) and the per-road hazard layer
+  uploads_dir: data/uploads               # user photos: inbox/ -> images/
+  model: models/cv/road_hazards_best.pt   # base model v1, seeds a new registry; the ACTIVE model is registry.json "champion" (v5)
+  registry: models/cv/registry.json
+  # Detections at or above this confidence count on the map; between review_min and this they
+  # go to the human review queue first.
+  map_conf: 0.50
+  # Per-class override. Held-out test (results/fair_eval.json): at 0.50 the detector's speed
+  # breakers were mostly false alarms (v5: 1 right, 7 wrong) while OSM already maps 1,136 of them.
+  map_conf_class: {speed_breaker: 0.75}
+  review_min: 0.25
+  # Detections from these sources never reach the map without a human check (the detector was
+  # trained on Indian dashcam images; Mapillary cameras differ and it misreads kerbs there).
+  review_required_sources: [cv_mapillary]
+  snap_max_m: 30                          # photo farther than this from any road is ignored
+  # Cost of one hazard in metres of extra driving. Route cost = length + sum(penalty * expected
+  # hazards) + length * surface penalty, so cost >= length and the haversine A* stays admissible.
+  # A pothole is worth a 1 km detour (vehicle damage, sudden braking, two-wheeler falls); with
+  # the earlier 150 m, a mapped pothole (weight 0.4-0.9 after age decay) was worth < 130 m and
+  # the planner never went round one. Speed breakers stay cheap: they are everywhere (OSM 1,136)
+  # and only slow you down.
+  penalty_m: {pothole: 1000, speed_breaker: 40, crack: 100}
+  surface_penalty: {unpaved: 0.5, poor: 0.3}
+  # How hard the safest route avoids potholes (web app control, run_safest.py --avoid).
+  # "normal" = penalty_m above. Cracks scale with potholes; speed breakers stay cheap.
+  # Effect on trips across mapped potholes: README, safest route section.
+  pothole_avoidance:
+    normal:  {pothole: 1000,  crack: 100,  speed_breaker: 40}
+    strong:  {pothole: 3000,  crack: 300,  speed_breaker: 40}
+    maximum: {pothole: 10000, crack: 1000, speed_breaker: 40}
+  # Pothole showcase for Route 3 (run_safest.py --demo): short trips across photographed roads
+  # where a detected, reviewed pothole makes the safest route differ from the shortest. Found by
+  # searching around every mapped pothole (most of the city is not photographed yet).
+  demo_pairs:
+    uttarahalli_potholes:
+      origin: {name: Uttarahalli (north-east), lat: 12.88664, lon: 77.55383}
+      destination: {name: Uttarahalli (south-west), lat: 12.87679, lon: 77.54373}
+    mahadevapura_pothole:
+      origin: {name: Mahadevapura (north), lat: 12.99421, lon: 77.68604}
+      destination: {name: Mahadevapura (south), lat: 12.97445, lon: 77.68974}
+    banashankari_3rd_stage_potholes:
+      origin: {name: Banashankari 3rd Stage (south), lat: 12.93628, lon: 77.53039}
+      destination: {name: Banashankari 3rd Stage (north), lat: 12.95519, lon: 77.53732}
+  # Evidence fades: a pothole seen a year ago counts half (Bengaluru potholes often last months;
+  # a later clear photo of the spot removes repaired ones faster). Speed breakers are permanent.
+  half_life_days: {pothole: 365, crack: 730, speed_breaker: null}
+  clear_weight: 0.5                       # each later hazard-free photo of a road halves its old potholes
+  # Retraining agent
+  retrain_min_new: 50                     # verified new photos needed before a retrain
+  retrain_epochs: 15
+  promote_max_base_drop: 0.02             # challenger may lose at most this mAP50 on the base test set
+  promote_min_holdout_boxes: 10           # fewer real hazards in the Bengaluru hold-out: no automatic promotion
+
+# --------------------------------------------------------------------------- optimal route (Route 4)
+# Pareto-optimal trade-offs between Routes 1-3, found with NSGA-II (src/pareto.py,
+# scripts/run_optimal.py, web app "Optimal"). Runs on the Bengaluru Urban graph, which carries
+# every cost: length, travel time, the green_cost of Route 2 and the safe_cost of Route 3.
+# Objectives (minimised): dist_km, time_min, air_km = (green_cost - length)/1000,
+# risk_km = (safe_cost - length)/1000.
+optimal:
+  population: 40            # routes per generation
+  generations: 30           # ~3-25 s per trip on one laptop core
+  crossover_prob: 0.9       # one-point crossover at a shared junction
+  mutation_prob: 0.4        # re-route a random stretch (random waypoint or random weights)
+  max_detour: 1.5           # constraint: at most 1.5 x the shortest route's distance
+  corridor_detour: 1.5      # search area: ellipse hav(s,n)+hav(n,t) <= 1.5 x hav(s,t) + margin
+  corridor_margin_m: 1500
+  random_seed: 42
+  # How much each objective counts when one route is recommended from the front
+  # (closest to the ideal point after scaling each objective to 0..1 over the front).
+  preference: {dist_km: 1.0, time_min: 1.0, air_km: 1.0, risk_km: 1.0}
+  # Named preferences (web app "Prefer" control, run_optimal.py --prefer NAME): the same front,
+  # another recommended route. 3 = that objective counts three times as much.
+  preference_presets:
+    balanced: {dist_km: 1.0, time_min: 1.0, air_km: 1.0, risk_km: 1.0}
+    air:      {dist_km: 1.0, time_min: 1.0, air_km: 3.0, risk_km: 1.0}
+    safety:   {dist_km: 1.0, time_min: 1.0, air_km: 1.0, risk_km: 3.0}
+    time:     {dist_km: 1.0, time_min: 3.0, air_km: 1.0, risk_km: 1.0}
+  hv_samples: 20000         # Monte Carlo samples for the hypervolume (front quality measure)
+
+map:
+  # Default basemap for the HTML maps: esri_street (default), osm, or osm_fr.
+  # All three are in the map's layer switcher. 'osm' tiles show "Access blocked" (403)
+  # inside VS Code's HTML preview; they work when the file is opened in Chrome/Edge.
+  tiles: esri_street
+
+benchmark:
+  n_pairs: 200
+  min_straight_line_m: 2000
+  csv: results/benchmark.csv
+  figure: figures/benchmark_astar_vs_dijkstra.png
+
+# Named origin/destination pairs. Coordinates are APPROXIMATE; they are snapped to the
+# nearest graph node and the snapping distance is printed.
+od_pairs:
+  majestic_to_silk_board:
+    origin: {name: Majestic, lat: 12.9767, lon: 77.5713}
+    destination: {name: Silk Board, lat: 12.9172, lon: 77.6228}
+  hebbal_to_silk_board:
+    origin: {name: Hebbal, lat: 13.0358, lon: 77.5970}
+    destination: {name: Silk Board, lat: 12.9172, lon: 77.6228}
+  majestic_to_hebbal:
+    origin: {name: Majestic, lat: 12.9767, lon: 77.5713}
+    destination: {name: Hebbal, lat: 13.0358, lon: 77.5970}
+
+  # Additional routes, independent of the three stops above. Every point lies inside the
+  # downloaded study area (lat 12.90-13.04, lon 77.52-77.67).
+  indiranagar_to_koramangala:          # east, short north-south trip
+    origin: {name: Indiranagar, lat: 12.9784, lon: 77.6408}
+    destination: {name: Koramangala, lat: 12.9352, lon: 77.6245}
+  malleshwaram_to_jayanagar:           # north-west to south, through the old city
+    origin: {name: Malleshwaram, lat: 13.0035, lon: 77.5710}
+    destination: {name: Jayanagar, lat: 12.9250, lon: 77.5838}
+  yeshwanthpur_to_indiranagar:         # long west-to-east crossing
+    origin: {name: Yeshwanthpur, lat: 13.0285, lon: 77.5400}
+    destination: {name: Indiranagar, lat: 12.9784, lon: 77.6408}
+  banashankari_to_shivajinagar:        # south-west to centre
+    origin: {name: Banashankari, lat: 12.9255, lon: 77.5468}
+    destination: {name: Shivajinagar, lat: 12.9857, lon: 77.6057}
+  rajajinagar_to_domlur:               # west to east
+    origin: {name: Rajajinagar, lat: 12.9910, lon: 77.5525}
+    destination: {name: Domlur, lat: 12.9610, lon: 77.6387}
+  frazer_town_to_btm_layout:           # north-east to south
+    origin: {name: Frazer Town, lat: 12.9980, lon: 77.6150}
+    destination: {name: BTM Layout, lat: 12.9166, lon: 77.6101}

@@ -1,0 +1,39 @@
+{
+  "synthetic_true_weights": {
+    "alpha": 3.0,
+    "beta": 0.2,
+    "gamma": 2.0
+  },
+  "sharpness": 3.0,
+  "prior": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 1.0
+  },
+  "l2": 0.25,
+  "seed": 7,
+  "rounds": 150,
+  "eval_trips": 10,
+  "when": "2026-03",
+  "aq_model": "ML: monotone_random_forest (AQI) + monotone_random_forest (class)",
+  "final": {
+    "fixed_shortest_vs_greenest": {
+      "round": 150,
+      "questions_answered": 116,
+      "weight_error": 2.0427,
+      "regret_km": 0.0046,
+      "alpha_hat": 1.2543,
+      "beta_hat": 0.0,
+      "gamma_hat": 0.9583
+    },
+    "thompson": {
+      "round": 150,
+      "questions_answered": 128,
+      "weight_error": 1.2281,
+      "regret_km": 0.0029,
+      "alpha_hat": 1.7946,
+      "beta_hat": 0.0,
+      "gamma_hat": 1.8757
+    }
+  }
+}

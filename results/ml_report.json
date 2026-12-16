@@ -1,0 +1,113 @@
+{
+  "best_classifier": "monotone_random_forest",
+  "best_regressor": "monotone_random_forest",
+  "classifier_scores": {
+    "loso": {
+      "model": "monotone_random_forest",
+      "accuracy": 0.5181,
+      "balanced_accuracy": 0.4643,
+      "macro_f1": 0.468,
+      "recall_moderate": 0.3015
+    },
+    "time_split": {
+      "model": "monotone_random_forest",
+      "accuracy": 0.7206,
+      "balanced_accuracy": 0.5103,
+      "macro_f1": 0.4988,
+      "recall_moderate": 0.009
+    }
+  },
+  "regressor_scores": {
+    "loso": {
+      "model": "monotone_random_forest",
+      "rmse": 23.7084,
+      "mae": 18.7303,
+      "r2": 0.3457,
+      "class_accuracy_from_aqi": 0.5622
+    },
+    "time_split": {
+      "model": "monotone_random_forest",
+      "rmse": 18.8224,
+      "mae": 14.6634,
+      "r2": 0.4144,
+      "class_accuracy_from_aqi": 0.5918
+    }
+  },
+  "baseline_classifier": {
+    "model": "city_level_baseline",
+    "cv": "loso",
+    "accuracy": 0.5598885793871866,
+    "balanced_accuracy": 0.38139898261959043,
+    "macro_f1": 0.3527880912891828,
+    "recall_moderate": 0.25374531835205993
+  },
+  "baseline_regressor": {
+    "model": "city_level_baseline",
+    "cv": "loso",
+    "rmse": 25.848584382415854,
+    "mae": 20.578208266509098,
+    "r2": 0.22223536740445393,
+    "class_accuracy_from_aqi": 0.5598885793871866
+  },
+  "confusion_loso": {
+    "pred Good": {
+      "true Good": 302,
+      "true Satisfactory": 287,
+      "true Moderate": 55
+    },
+    "pred Satisfactory": {
+      "true Good": 355,
+      "true Satisfactory": 1422,
+      "true Moderate": 691
+    },
+    "pred Moderate": {
+      "true Good": 20,
+      "true Satisfactory": 495,
+      "true Moderate": 322
+    }
+  },
+  "per_station_accuracy_loso": {
+    "city_railway_station_majestic": 0.482,
+    "hsr_layout_silkboard": 0.363,
+    "jigani_industrial_area": 0.726,
+    "kavika_mysore_road": 0.312,
+    "nimhans": 0.449,
+    "nisarga_bhavan_saneguruvanahalli": 0.263,
+    "nttf_peenya": 0.63,
+    "rto_kasturinagar": 0.54,
+    "rvce_kengeri": 0.521,
+    "shalini_ground_jayanagar": 0.697,
+    "veterinary_college_hebbal": 0.694
+  },
+  "permutation_importance_log_ratio_rmse": {
+    "green_250": 0.052,
+    "green_local": 0.0184,
+    "industrial_250": 0.0178,
+    "roads_250": 0.0147,
+    "industrial_1000": 0.0126,
+    "roads_1000": 0.0095,
+    "city_ws": 0.0003,
+    "city_rh": 0.0001,
+    "green_1000": 0.0,
+    "month_sin": 0.0,
+    "month_cos": 0.0
+  },
+  "trained_on": {
+    "rows": 3949,
+    "from": "2025-10-01",
+    "to": "2026-09-30",
+    "stations": [
+      "city_railway_station_majestic",
+      "hsr_layout_silkboard",
+      "jigani_industrial_area",
+      "kavika_mysore_road",
+      "nimhans",
+      "nisarga_bhavan_saneguruvanahalli",
+      "nttf_peenya",
+      "rto_kasturinagar",
+      "rvce_kengeri",
+      "shalini_ground_jayanagar",
+      "veterinary_college_hebbal"
+    ]
+  }
+}

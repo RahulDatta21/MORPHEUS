@@ -1,0 +1,384 @@
+=== Koramangala
+  [collect] 41 Mapillary photos from 1 camera sequence(s) -> inbox (132 candidates in 9 tile(s))
+  [detect] 0109e3e7efb6: nothing
+  [detect] b94752ed4cbf: nothing
+  [detect] f9a8a42576af: speed_breaker 0.26 (1 to review)
+  [detect] 5ebf6fd83e69: nothing
+  [detect] c3fb8fefd8e4: nothing
+  [detect] 2ce16a401a2f: nothing
+  [detect] 6f58996fdb8a: nothing
+  [detect] 596cf83639b2: nothing
+  [detect] 113571ead059: nothing
+  [detect] 7f9fb545d91d: nothing
+  [detect] 080c671999f5: nothing
+  [detect] 70ea9410594c: nothing
+  [detect] 30ea99f4ab8b: nothing
+  [detect] 9f91bad723f3: nothing
+  [detect] af53cdc82962: nothing
+  [detect] 0d81f4d80552: nothing
+  [detect] e7486c5cd00a: nothing
+  [detect] ddfaf5093395: nothing
+  [detect] bb91ba71bd4a: nothing
+  [detect] 66b9dc1a40be: nothing
+  [detect] 98eee0b7e4d8: nothing
+  [detect] 9692c69be856: nothing
+  [detect] 0070d3c13370: nothing
+  [detect] e8d2dff8e643: nothing
+  [detect] 0dd9e99b30af: nothing
+  [detect] e5b45303267e: nothing
+  [detect] a93635c6a0c7: nothing
+  [detect] e0217f820f6b: nothing
+  [detect] 2f43122fc062: nothing
+  [detect] cd1e8fbc97fc: nothing
+  [detect] a8b94c18b25e: nothing
+  [detect] 64f930c8749f: nothing
+  [detect] f80d7dd7c122: nothing
+  [detect] a602642fd236: nothing
+  [detect] d1311f78b5bf: nothing
+  [detect] 3078c012dd48: nothing
+  [detect] b2f89b21d941: nothing
+  [detect] cd0105925782: nothing
+  [detect] 229d322dd359: nothing
+  [detect] 7de47f0363bf: nothing
+  [detect] 38cdd8f04511: nothing
+=== Whitefield
+  [collect] 100 Mapillary photos from 11 camera sequence(s) -> inbox (2039 candidates in 12 tile(s))
+  [detect] fef6a3601c38: nothing
+  [detect] 14a1ca703604: speed_breaker 0.29 (1 to review)
+  [detect] 791824c1a496: speed_breaker 0.40 (1 to review)
+  [detect] 6f4c58bb2e6b: nothing
+  [detect] c3d52f22d397: speed_breaker 0.58
+  [detect] 4ed0406e2017: speed_breaker 0.41 (1 to review)
+  [detect] 51bbddbdd496: nothing
+  [detect] c21a4ea84ade: nothing
+  [detect] 085e66767742: nothing
+  [detect] d6aaf0102d5d: nothing
+  [detect] ae43dbffcc43: nothing
+  [detect] 472f118d0cc3: nothing
+  [detect] 9a7ca2923c5b: nothing
+  [detect] e1e4f27937b8: nothing
+  [detect] 78e3f3f7c95b: nothing
+  [detect] 8dd57b833dcd: nothing
+  [detect] 0a892b2ab191: nothing
+  [detect] ea86d8c731e0: pothole 0.29 (1 to review)
+  [detect] 3d649a2f1b49: nothing
+  [detect] 56b70b729f4b: nothing
+  [detect] 6281da1ae243: nothing
+  [detect] e59203c3140a: nothing
+  [detect] 98784d053c15: speed_breaker 0.28 (1 to review)
+  [detect] 58ae3ba6665a: nothing
+  [detect] ad5d3696c496: nothing
+  [detect] 8b9bc8bfb80b: nothing
+  [detect] 259857333b1b: nothing
+  [detect] 9ca3397f0c86: nothing
+  [detect] 52251ab77262: nothing
+  [detect] d83c990a811f: speed_breaker 0.39 (1 to review)
+  [detect] 5c5da3382acc: nothing
+  [detect] 53904f76a34e: nothing
+  [detect] 82388b1519ec: speed_breaker 0.35 (1 to review)
+  [detect] 0c497e5413fb: nothing
+  [detect] c769c6c407ec: nothing
+  [detect] 86e397702571: nothing
+  [detect] 0faf2605b309: nothing
+  [detect] c7a831fbdfa1: speed_breaker 0.26 (1 to review)
+  [detect] c50090c8c5a8: nothing
+  [detect] a703d5287894: nothing
+  [detect] 5f97f464f9cf: nothing
+  [detect] 6e043cab9c3f: nothing
+  [detect] c2b2dd980f79: nothing
+  [detect] 7cc9638ee37a: nothing
+  [detect] f9d3a5d89da1: nothing
+  [detect] 1e5a16ab2ce2: nothing
+  [detect] 1e3cc8f32671: nothing
+  [detect] d12a795eff12: nothing
+  [detect] fcf236ec4684: nothing
+  [detect] ce54d5fd3da5: nothing
+  [detect] 0f0c92ac273f: nothing
+  [detect] b24b33681041: nothing
+  [detect] bb2bee8f67fc: nothing
+  [detect] 7f6806c91e5d: nothing
+  [detect] 1b59b007b270: nothing
+  [detect] 10b9e7ea52bd: nothing
+  [detect] e4e3875610d6: speed_breaker 0.62
+  [detect] fac9a90d84d7: nothing
+  [detect] 546ce923e1b4: nothing
+  [detect] 08a6bd356b38: nothing
+  [detect] a7e25666cf50: speed_breaker 0.35 (1 to review)
+  [detect] 6bebfa69c683: nothing
+  [detect] a7f39cadaf88: nothing
+  [detect] f207b8dbd69f: nothing
+  [detect] 03412a924a33: nothing
+  [detect] e5beda034c6c: speed_breaker 0.27 (1 to review)
+  [detect] 332394ae9d2c: speed_breaker 0.73
+  [detect] feb1e5cf61ca: nothing
+  [detect] 9974bbed5b7c: nothing
+  [detect] ed321cad7dd9: nothing
+  [detect] 01299c7def2b: nothing
+  [detect] f05285d2bf68: nothing
+  [detect] 05f329055adb: speed_breaker 0.45 (1 to review)
+  [detect] ecda5cb27740: nothing
+  [detect] de9ff2391b0f: speed_breaker 0.68
+  [detect] 8b664878918c: nothing
+  [detect] 870b225e459d: nothing
+  [detect] fa5caf9b3124: nothing
+  [detect] 80f610507055: nothing
+  [detect] 6209c31d56b1: nothing
+  [detect] ae519632b939: nothing
+  [detect] a8e80b3a2c02: nothing
+  [detect] c2d7dc04c52a: nothing
+  [detect] 23403e2881aa: nothing
+  [detect] f99c994881cf: nothing
+  [detect] f2b4593d0ddf: nothing
+  [detect] 96223489a720: nothing
+  [detect] b72ec1f82fc2: nothing
+  [detect] f8c063769a38: nothing
+  [detect] 9be6be7993b4: nothing
+  [detect] 1c44c14a8937: nothing
+  [detect] 0d5a5ba67aa0: nothing
+  [detect] 940596b19061: nothing
+  [detect] c4942ee66434: nothing
+  [detect] c05a885facca: nothing
+  [detect] 5f184d010710: nothing
+  [detect] 8bfbb8545963: nothing
+  [detect] 84a388c9d491: nothing
+  [detect] a51873d94978: nothing
+  [detect] 3c8011c7d8df: nothing
+=== HSR Layout
+  [collect] 100 Mapillary photos from 14 camera sequence(s) -> inbox (1016 candidates in 12 tile(s))
+  [detect] 87873d4546ac: nothing
+  [detect] af318651943d: speed_breaker 0.32 (1 to review)
+  [detect] c2774c73331a: nothing
+  [detect] 19b517841d09: nothing
+  [detect] d4d50423b473: nothing
+  [detect] 4275d728bef9: nothing
+  [detect] cd45562eb828: nothing
+  [detect] c70979f305c0: nothing
+  [detect] c368e01ff7af: nothing
+  [detect] 23902e9d3356: nothing
+  [detect] 151f342d24c8: nothing
+  [detect] 20ac673a5843: nothing
+  [detect] 8b793d6d61e2: nothing
+  [detect] ef9add3a6082: nothing
+  [detect] dc166e349a0c: speed_breaker 0.45 (1 to review)
+  [detect] fbd3172ac10a: nothing
+  [detect] feaccbbbbbc5: nothing
+  [detect] 88c22b6ea5a5: nothing
+  [detect] 60b7f5fe80ae: nothing
+  [detect] bccbf312ccd7: nothing
+  [detect] 7209f434d317: nothing
+  [detect] 1547978ff3eb: nothing
+  [detect] 90029f4df2e2: nothing
+  [detect] ee9db3c31b57: speed_breaker 0.38 (1 to review)
+  [detect] db1db2eddc8d: nothing
+  [detect] 76ba7109a02b: nothing
+  [detect] d1206a71e40a: nothing
+  [detect] c922f9b9726f: nothing
+  [detect] 5ceb801f73a0: nothing
+  [detect] d63716132ec7: speed_breaker 0.28 (1 to review)
+  [detect] 0670c4c97c7d: nothing
+  [detect] 5f4ae3874ce0: nothing
+  [detect] d15dc8ec0712: nothing
+  [detect] e200ce48309c: nothing
+  [detect] 62af093098f7: nothing
+  [detect] 4d8beb171f7c: nothing
+  [detect] 54b102157eeb: speed_breaker 0.52
+  [detect] 58027e2e94d1: nothing
+  [detect] 7f147e87c291: nothing
+  [detect] 1f020c980d6a: nothing
+  [detect] 01f67c1d991b: nothing
+  [detect] 31408db38664: nothing
+  [detect] b56d296914ee: nothing
+  [detect] 745c165e8f3c: nothing
+  [detect] 5670343f3a28: nothing
+  [detect] ed12dc77966c: nothing
+  [detect] a1aeeace2d4f: nothing
+  [detect] 2473d68532fe: nothing
+  [detect] 0c8a763977bc: nothing
+  [detect] 1c6c4a82f1bc: speed_breaker 0.53, speed_breaker 0.28 (1 to review)
+  [detect] db2ccf106176: nothing
+  [detect] 3660e707642d: nothing
+  [detect] 0e24558dd5ba: nothing
+  [detect] 79c69e3ab54b: nothing
+  [detect] 713565d3c019: nothing
+  [detect] 9f7b1525a368: nothing
+  [detect] ba6363300aac: nothing
+  [detect] e85b59bdfbee: nothing
+  [detect] 336c0769261d: nothing
+  [detect] eed1181642be: nothing
+  [detect] a43ca2c36a1b: nothing
+  [detect] 717d27b57a5b: nothing
+  [detect] 53b1d530db4a: speed_breaker 0.59
+  [detect] 114537bc36f6: nothing
+  [detect] 20c7106744fa: nothing
+  [detect] 8cba5f39f411: nothing
+  [detect] f38221985d95: nothing
+  [detect] b84d3e34aea8: nothing
+  [detect] 801ecd95d6ad: nothing
+  [detect] 65af882872eb: nothing
+  [detect] 2adf95d8de60: speed_breaker 0.30 (1 to review)
+  [detect] 826c9b78cd9f: nothing
+  [detect] f8c170de4d7f: nothing
+  [detect] f51304b3c9ec: nothing
+  [detect] 32c53f6a915e: nothing
+  [detect] cb3188d2723e: nothing
+  [detect] 4d33236d363e: nothing
+  [detect] 62dd13bb4bcf: nothing
+  [detect] 18a8b596a2a9: nothing
+  [detect] 3c965a75f427: speed_breaker 0.51
+  [detect] d3b55dad0418: nothing
+  [detect] 413f3bc4bb96: nothing
+  [detect] 85706c4b3c3c: nothing
+  [detect] b12d3ae33973: nothing
+  [detect] 3f0a1154de0b: nothing
+  [detect] 9d482920c675: nothing
+  [detect] 96d957a3b998: nothing
+  [detect] 26c7f1a7333a: nothing
+  [detect] f791ac82975a: nothing
+  [detect] 8fd8588fe912: nothing
+  [detect] 2585da31bac0: nothing
+  [detect] 9c39a54eb273: nothing
+  [detect] 8eeb17a8da3c: nothing
+  [detect] 1f00941d3e5c: nothing
+  [detect] f51500003df5: nothing
+  [detect] b0ce200749f6: nothing
+  [detect] 79879c3d8774: nothing
+  [detect] e25b6dad4ebf: nothing
+  [detect] 93a2f044b4fd: nothing
+  [detect] 0ee7aeec1785: nothing
+=== Indiranagar
+  [collect] 86 Mapillary photos from 8 camera sequence(s) -> inbox (406 candidates in 9 tile(s))
+  [detect] 3ca0bd6576e5: crack 0.29 (1 to review)
+  [detect] 6b500aabfbd1: nothing
+  [detect] 03f6c01d931b: nothing
+  [detect] 4cd9c3e4975d: nothing
+  [detect] db440dc1f620: nothing
+  [detect] 5ac38e9e8917: nothing
+  [detect] 35caf4f400f5: nothing
+  [detect] 76fada650a61: nothing
+  [detect] c63a6e6020f8: nothing
+  [detect] 22f1d706db5f: nothing
+  [detect] 3266e93e2f00: nothing
+  [detect] 8696e09c262a: nothing
+  [detect] b5050610dbc0: nothing
+  [detect] ad7719de419c: speed_breaker 0.40 (1 to review)
+  [detect] f10028c97880: nothing
+  [detect] 710258426fd0: nothing
+  [detect] 5d6890f9860c: nothing
+  [detect] b63130a82a32: nothing
+  [detect] 95cf667712e1: nothing
+  [detect] 6376865a2645: nothing
+  [detect] cbd03408fdc8: nothing
+  [detect] a351d46f5fb4: nothing
+  [detect] eeb3ade885e0: nothing
+  [detect] f4c2e04d9bd0: nothing
+  [detect] 2a90671a7d75: nothing
+  [detect] d4c381e00996: nothing
+  [detect] 907da9b1f029: nothing
+  [detect] 6ebd04c26219: nothing
+  [detect] ef9b0eaf82b2: speed_breaker 0.52
+  [detect] c5b0c4a26b4b: nothing
+  [detect] 92d8e7cab4d1: nothing
+  [detect] 0f062c7028bb: nothing
+  [detect] 794d9f1a3048: speed_breaker 0.47 (1 to review)
+  [detect] eff435c401f3: nothing
+  [detect] c9127c743515: speed_breaker 0.37 (1 to review)
+  [detect] 68827e57be24: nothing
+  [detect] e8269e814f82: nothing
+  [detect] 1d3107d99d98: nothing
+  [detect] abb256a3f6fc: nothing
+  [detect] 3b24d61c9412: nothing
+  [detect] 7f42748001e9: nothing
+  [detect] 6d13e7a02a19: speed_breaker 0.35, speed_breaker 0.32 (2 to review)
+  [detect] 3ecf8c6bf0f0: nothing
+  [detect] a2690964378c: speed_breaker 0.33 (1 to review)
+  [detect] 11feef85ab1e: nothing
+  [detect] f1b2d7a8317c: nothing
+  [detect] def67f1f45ab: crack 0.37 (1 to review)
+  [detect] fa08f0b228dd: nothing
+  [detect] 20e27b60b001: nothing
+  [detect] 99898e1e37ca: nothing
+  [detect] f423a1266bfe: nothing
+  [detect] 9bcdfb116e2e: nothing
+  [detect] 01586df2c984: nothing
+  [detect] fce7af2a5de3: nothing
+  [detect] 58bb1401453a: nothing
+  [detect] 2761a4da68b9: nothing
+  [detect] aed652de59de: speed_breaker 0.30 (1 to review)
+  [detect] 02e776a2da9d: speed_breaker 0.32 (1 to review)
+  [detect] a05eed3c67fa: nothing
+  [detect] ac40632ff63b: speed_breaker 0.27 (1 to review)
+  [detect] 5b7b96b0f33d: nothing
+  [detect] fe977c3f18af: nothing
+  [detect] c0ee925c4c8c: nothing
+  [detect] 11f2369ebbfe: nothing
+  [detect] 140476e31048: nothing
+  [detect] 4c1fb60972e1: speed_breaker 0.27 (1 to review)
+  [detect] d195fa9317ac: nothing
+  [detect] c52c3d46f6d6: nothing
+  [detect] fa366edd35e8: nothing
+  [detect] edac458e70d4: nothing
+  [detect] 569818904626: nothing
+  [detect] 4bc064caa520: nothing
+  [detect] 72c6dfe3a6a0: nothing
+  [detect] 7559984d7362: nothing
+  [detect] 4f09b50bdac5: nothing
+  [detect] a99d686d33cd: speed_breaker 0.39 (1 to review)
+  [detect] 02710406ac4f: nothing
+  [detect] 97097575bcb8: nothing
+  [detect] 5322661f8bcc: nothing
+  [detect] aa152e77bdec: nothing
+  [detect] 55d8c9abd9d9: nothing
+  [detect] ce6ff5771050: nothing
+  [detect] d6ef74d26bf9: nothing
+  [detect] 7763ee4cc075: nothing
+  [detect] 3bd4e7775759: nothing
+  [detect] 16f3ad9a4d6d: speed_breaker 0.27 (1 to review)
+=== Hebbal
+  [collect] 47 Mapillary photos from 10 camera sequence(s) -> inbox (571 candidates in 9 tile(s))
+  [detect] 429951526e98: nothing
+  [detect] 4b90d3e3cc2b: nothing
+  [detect] 6dbab6dec41f: nothing
+  [detect] 7a972f4c7b01: nothing
+  [detect] 5f8b8c15dfbb: nothing
+  [detect] f13ab0e6af2e: nothing
+  [detect] f2d60e99979c: nothing
+  [detect] 07b99d1d20d3: nothing
+  [detect] 8a989ca26ef8: nothing
+  [detect] 9ca9a15c9b82: nothing
+  [detect] 2a0837ee5dac: nothing
+  [detect] 1726dd6e28ed: nothing
+  [detect] 1a05805957ea: nothing
+  [detect] df0f122feb76: nothing
+  [detect] 5d3aa31661b7: nothing
+  [detect] 86a0227eb97a: speed_breaker 0.32 (1 to review)
+  [detect] 3407e7b88c58: nothing
+  [detect] 92036e405557: nothing
+  [detect] 3bed9fe2fceb: nothing
+  [detect] 24e86e3cd543: nothing
+  [detect] 9de1af78ce08: nothing
+  [detect] 78bf19345d11: nothing
+  [detect] c6183d8ef68e: nothing
+  [detect] 1e757054e1d2: nothing
+  [detect] cc57f7b68c9c: nothing
+  [detect] 14363e05e0f0: nothing
+  [detect] c45fb8d8ec67: nothing
+  [detect] bb421c49bb8e: nothing
+  [detect] 260fdafb478b: nothing
+  [detect] 56c1db063697: nothing
+  [detect] a02af4cf0b4e: nothing
+  [detect] 592be7cd4a5f: nothing
+  [detect] d8dfc1dd79d2: crack 0.28 (1 to review)
+  [detect] 9d6168458e0b: nothing
+  [detect] 78271e379eb3: nothing
+  [detect] 4671b0614cb0: nothing
+  [detect] d1435d85aed6: speed_breaker 0.69
+  [detect] da1b3c33a6f4: nothing
+  [detect] 879a672c519a: nothing
+  [detect] 8c793366cdf2: nothing
+  [detect] fa5bb62c467a: nothing
+  [detect] c2c3499106ce: nothing
+  [detect] cc7f1a8bea76: nothing
+  [detect] 5476643791f0: nothing
+  [detect] 01f19f52141f: nothing
+  [detect] 13b5afd4bba9: nothing
+  [detect] 2dba9194f5d0: nothing

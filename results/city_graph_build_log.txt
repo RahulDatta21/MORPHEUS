@@ -1,0 +1,4 @@
+[city] downloading OSM 'drive' network for Bengaluru Urban, Karnataka, India (large: several minutes) ...
+[city] raw graph: 260,472 nodes, 643,452 edges
+[city] largest strongly connected component: 260,190 nodes
+[city] saved data\processed\bengaluru_urban_drive.graphml: 260,190 nodes, 640,854 edges
